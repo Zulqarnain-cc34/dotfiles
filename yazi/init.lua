@@ -1,7 +1,7 @@
 -- main
--- require("full-border"):setup({
---     type = ui.Border.ROUNDED,
--- })
+require("full-border"):setup({
+    set = "rounded",
+})
 
 -- mime-preview.yazi is incompatible with yazi 26.9.1: it calls the
 -- removed/renamed `ya.mgr_emit` API, which throws on every redraw and
