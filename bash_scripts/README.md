@@ -26,6 +26,7 @@ What each script does and what it's good for.
 | `system/brightness-osd.sh` | Changes screen brightness with an on-screen popup |
 | `system/conky-start.sh` | Starts conky, restarting it if it's already running |
 | `system/dunst-dnd-toggle.sh` | Turns do-not-disturb on or off for notifications |
+| `system/low_bat_notifier.sh` | Warns when the battery runs low |
 | `system/polybar-brightness-status.sh` | Brightness readout for polybar |
 
 ## Note
