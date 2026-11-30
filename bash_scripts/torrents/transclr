@@ -1,4 +1,6 @@
 #!/bin/sh
 # Clears out all completed torrents in transmission
 
-transmission-remote -l | awk '$2 == "100%"{ system("transmission-remote -t " $1 " --remove") }'
+# A torrent with an error (e.g. a tracker failure) is listed with a trailing
+# "*" on its ID, which -t doesn't accept, so strip it.
+transmission-remote -l | awk '$2 == "100%" { id = $1; sub(/\*$/, "", id); system("transmission-remote -t " id " --remove") }'
