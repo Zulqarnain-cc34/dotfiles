@@ -4,8 +4,6 @@ These are standing rules for this dotfiles repo, set by the user across sessions
 
 ## Git workflow
 
-*Rules below took effect 2026-11-21, replacing an older `develop`-based Git Flow setup and ad-hoc module-prefix commits — see `CHANGELOG.md`'s 2026-11-21 entry.*
-
 - **GitHub Flow (one branch, PR-only), not Git Flow** — `main` is the only long-lived branch, no `develop`/`release` branches.
 - **Every change reaches `main` through a branch, a PR, and a squash-merge — no exceptions for small changes.** Nothing is pushed straight to `main`, however small; what varies is how changes are grouped into PRs (see the batching rule below). The repo only allows squash-merge (merge-commit and rebase-merge are disabled at the repo level) — one clean commit per PR on `main`, every time, enforced by GitHub itself.
 - **Conventional Commits types**: `feat`, `fix`, `chore`, `docs`, `refactor`, `style`, `test`, `build`. One vocabulary used in three places — the branch name (`<type>/<name>`), each commit's prefix (`<type>: ...`), and the squashed subject that survives onto `main` — so it never needs a per-commit judgment call about what to call something.

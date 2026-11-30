@@ -3,6 +3,11 @@
 Notable changes to this repo, one entry per day — a simpler, human variant of [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), no categories or semver.
 The detailed record lives in the git commit messages — see `git log` when you need that.
 
+## [2026-11-30] — CLAUDE.md rules, transclr fix
+
+- Audited **CLAUDE.md** again and added rules for a few gaps in the Git workflow.
+- Fixed **transclr** skipping finished torrents that had an error.
+
 ## [2026-11-29] — yazi and zsh plugins updated
 
 - yazi plugins updated after the first time they were added.
