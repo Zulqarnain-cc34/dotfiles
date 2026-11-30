@@ -1,66 +1,35 @@
 #!/bin/bash
+# Warns with a critical notification when the battery runs low while
+# discharging: up to WARNINGS times, POLL_INTERVAL apart, then quiet until the
+# charger is plugged back in. Started from bspwmrc.
 
-### VARIABLES
+POLL_INTERVAL=120    # seconds between battery checks
+LOW_BAT=33           # below this percentage counts as low
+WARNINGS=3           # warnings per discharge before going quiet
 
-POLL_INTERVAL=120    # seconds at which to check battery level
-LOW_BAT=33           # lesser than this is considered low battery
+# If BAT0 doesn't work for you, check available devices with:
+#   ls -1 /sys/class/power_supply/
+BAT_PATH=${BAT_PATH:-/sys/class/power_supply/BAT0}
 
-# If BAT0 doesn't work for you, check available devices with command below
-#
-#   $ ls -1 /sys/class/power_supply/
-#
-BAT_PATH=/sys/class/power_supply/BAT0
-BAT_STAT=$BAT_PATH/status
+[[ -r $BAT_PATH/capacity && -r $BAT_PATH/status ]] || exit 0
 
-if [[ -f $BAT_PATH/charge_full ]]
-then
-    BAT_FULL=$BAT_PATH/charge_full
-    BAT_NOW=$BAT_PATH/charge_now
-elif [[ -f $BAT_PATH/energy_full ]]
-then
-    BAT_FULL=$BAT_PATH/energy_full
-    BAT_NOW=$BAT_PATH/energy_now
-else
-    exit
-fi
+# One copy at a time: bspwmrc runs this again on every reload, and a second
+# copy should just leave. Children get 9>&- so a sleep left behind by a killed
+# copy can't keep holding the lock.
+exec 9>"${XDG_RUNTIME_DIR:-/tmp}/low_bat_notifier.lock"
+flock -n 9 || exit 0
 
-### END OF VARIABLES
+warned=0
+while true; do
+    percent=$(<"$BAT_PATH/capacity")
+    status=$(<"$BAT_PATH/status")
 
-kill_running() {     # stop older instances to not get multiple notifications
-   local mypid=$$
+    if [[ $status != Discharging ]]; then
+        warned=0
+    elif (( percent < LOW_BAT && warned < WARNINGS )); then
+        notify-send --urgency=critical "$percent% : Low Battery!" 9>&-
+        warned=$((warned + 1))
+    fi
 
-   declare pids=($(pgrep -f ${0##*/}))
-
-   for pid in ${pids[@]/$mypid/}; do
-      kill $pid
-      sleep 1
-   done
-}
-
-launched=0
-
-# Run only if battery is detected
-if ls -1qA /sys/class/power_supply/ | grep -q BAT
-then 
-
-    kill_running
-
-    while true
-    do
-        bf=$(cat $BAT_FULL)
-        bn=$(cat $BAT_NOW)
-        bs=$(cat $BAT_STAT)
-
-        bat_percent=$(( 100 * $bn / $bf ))
-
-        if [[ $bat_percent -lt $LOW_BAT && "$bs" = "Discharging" && $launched -lt 3 ]]
-        then
-            notify-send --urgency=critical "$bat_percent% : Low Battery!"
-            launched=$((launched+1))
-        elif [[ "$bs" = "Charging" ]]
-        then
-            launched=0
-        fi
-        sleep $POLL_INTERVAL
-    done
-fi
+    sleep "$POLL_INTERVAL" 9>&-
+done

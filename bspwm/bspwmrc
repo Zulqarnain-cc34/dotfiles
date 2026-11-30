@@ -73,6 +73,8 @@ command -v redshift >/dev/null && run redshift -c "$HOME/.config/redshift/redshi
 # always tried to start a second copy and lost the lock race. Match on the
 # full command line instead.
 pgrep -f clipmenud >/dev/null || clipmenud &
+# Keeps a single copy running on its own (lock file), so no dedup needed here.
+"$HOME/bin/bash_scripts/system/low_bat_notifier.sh" &
 
 # One-shot setup (harmless to re-run on reload)
 [ -x "$HOME/bin/bash_scripts/media/random-wallpaper.sh" ] && "$HOME/bin/bash_scripts/media/random-wallpaper.sh" &

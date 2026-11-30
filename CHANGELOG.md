@@ -7,6 +7,7 @@ The detailed record lives in the git commit messages — see `git log` when you 
 
 - Audited **CLAUDE.md** again and added rules for a few gaps in the Git workflow.
 - Fixed **transclr** skipping finished torrents that had an error.
+- Audited the system scripts in **bash_scripts**.
 
 ## [2026-11-29] — yazi and zsh plugins updated
 
