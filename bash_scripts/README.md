@@ -24,6 +24,7 @@ What each script does and what it's good for.
 | `torrents/torque` | Small terminal UI for transmission-daemon |
 | `torrents/transclr` | Clears finished torrents from the list |
 | `system/brightness-osd.sh` | Changes screen brightness with an on-screen popup |
+| `system/conky-start.sh` | Starts conky, restarting it if it's already running |
 | `system/polybar-brightness-status.sh` | Brightness readout for polybar |
 
 ## Note
