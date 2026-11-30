@@ -29,6 +29,7 @@ What each script does and what it's good for.
 | `system/low_bat_notifier.sh` | Warns when the battery runs low |
 | `system/polybar-brightness-status.sh` | Brightness readout for polybar |
 | `system/polybar-volume-status.sh` | Volume readout for polybar |
+| `system/volume-osd.sh` | Changes the volume with an on-screen popup |
 
 ## Note
 
