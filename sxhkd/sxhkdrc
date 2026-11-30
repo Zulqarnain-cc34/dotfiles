@@ -106,10 +106,8 @@ super + shift + n
 super + {t,y,o,w}
     {$TERMINAL,$HOME/bin/bash_scripts/media/ytfzf -D,$TERMINAL -e htop, firefox}
 
-# super + space was defined twice; sxhkd honours only the last, so the dead
-# rofi-bangs binding is removed. Launcher is the rofi ribbon.
 super + space
-   $HOME/.config/rofi/launchers/ribbon/launcher.sh
+   $HOME/.config/rofi/launchers/rofi-bangs
 
 super + m
    $TERMINAL -e neomutt
