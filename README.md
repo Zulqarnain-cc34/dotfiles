@@ -37,7 +37,7 @@
 
 ## 🧭 About
 
-This is my personal Arch Linux configuration — a cohesive, terminal-first desktop built around **BSPWM**, **Neovim**, and **Zsh**, with every piece chosen for speed and kept consistent in look and feel.
+This is my personal Arch Linux configuration — a cohesive, terminal-first desktop built around **dwm**, **Neovim**, and **Zsh**, with every piece chosen for speed and kept consistent in look and feel.
 
 The guiding principles:
 
@@ -45,7 +45,7 @@ The guiding principles:
 - **Keyboard-first** — a tiling WM, fuzzy everything, and TUI apps for mail, music, RSS, files, and browsing.
 - **Reproducible** — a single `setup.sh` symlinks everything, package manifests pin the toolset, and a `validate.sh` keeps the repo honest (no leaked paths, no dead tools, no secrets).
 
-> **Primary session is BSPWM (X11).**
+> **Primary session is dwm (X11).** The old **bspwm** session is still there as a fallback.
 
 ---
 
@@ -66,7 +66,7 @@ The guiding principles:
     <td align="center" width="50%"><img src="assets/sakura_1_demo.png" width="100%"><br><b>Sakura · drifts every 45s</b></td>
   </tr>
   <tr>
-    <td align="center" colspan="2"><img src="assets/polybar_demo.png" width="60%"><br><b>Polybar</b></td>
+    <td align="center" colspan="2"><img src="assets/dwm_bar_demo.png" width="60%"><br><b>dwm bar</b></td>
   </tr>
 </table>
 </div>
@@ -80,8 +80,8 @@ The guiding principles:
 | | Component | Notes |
 | :--- | :--- | :--- |
 | **OS** | ![Arch](https://img.shields.io/badge/-Arch_Linux-1793d1?style=flat-square&logo=arch-linux&logoColor=white) | Rolling-release base |
-| **WM** | ![BSPWM](https://img.shields.io/badge/-BSPWM-1a1b26?style=flat-square&logo=linux&logoColor=white) | Binary space partitioning, driven by `sxhkd` |
-| **Bar** | ![Polybar](https://img.shields.io/badge/-Polybar-3b4252?style=flat-square) | Custom modules |
+| **WM** | ![dwm](https://img.shields.io/badge/-dwm-1a1b26?style=flat-square&logo=linux&logoColor=white) | Dynamic tiling, built from `dwm-flexipatch` |
+| **Bar** | ![dwm bar](https://img.shields.io/badge/-dwm_bar-3b4252?style=flat-square) | `dwmblocks` status blocks |
 | **Shell** | ![Zsh](https://img.shields.io/badge/-Zsh-98c379?style=flat-square&logo=zsh&logoColor=white) | `starship` prompt, lazy-loaded, no framework |
 | **Terminal** | ![Kitty](https://img.shields.io/badge/-Kitty-c678dd?style=flat-square&logo=kitty&logoColor=white) | GPU-accelerated (Alacritty as alternate) |
 | **Editor** | ![Neovim](https://img.shields.io/badge/-Neovim-57a143?style=flat-square&logo=neovim&logoColor=white) | Full IDE, `lazy.nvim` + native LSP (~140 ms) |
@@ -100,9 +100,11 @@ A complete map of the repo. Deep docs live in each component's own README — li
 
 | Component | Description | Docs |
 | :--- | :--- | :--- |
-| [`bspwm`](bspwm/) | Tiling window manager (X11) — the primary session | [README](bspwm/README.md) |
-| [`sxhkd`](sxhkd/) | Global hotkey daemon driving BSPWM & app launches | [README](sxhkd/README.md) |
-| [`polybar`](polybar/) | Status bar with custom modules | [README](polybar/README.md) |
+| [`dwm`](dwm/) | Tiling window manager (X11) — the primary session, with all its keys | [README](dwm/README.md) |
+| [`dwmblocks`](dwmblocks/) | Status blocks for the dwm bar | [README](dwmblocks/README.md) |
+| [`bspwm`](bspwm/) | The previous tiling window manager, kept as a fallback session | [README](bspwm/README.md) |
+| [`sxhkd`](sxhkd/) | Hotkey daemon for the bspwm session | [README](sxhkd/README.md) |
+| [`polybar`](polybar/) | Status bar for the bspwm session | [README](polybar/README.md) |
 | [`picom`](picom.conf) | Compositor — blur, shadows, transparency | — |
 | [`dunst`](dunst/) | Notification daemon | [README](dunst/README.md) |
 | [`rofi`](rofi/) | App launcher, window switcher, power menu | [README](rofi/README.md) |
@@ -211,22 +213,22 @@ Full notes: [`docs/INSTALL.md`](docs/INSTALL.md) · Secrets handling: [`docs/sec
 
 ## 🎹 Keybindings
 
-Leader key in Neovim is **`m`**. The complete maps live in [`sxhkd/sxhkdrc`](sxhkd/sxhkdrc) and [`nvim/lua/mappings.lua`](nvim/lua/mappings.lua).
+Leader key in Neovim is **`m`**. The complete maps live in [`dwm/config.h`](dwm/config.h) and [`nvim/lua/mappings.lua`](nvim/lua/mappings.lua).
 
 <details>
-<summary><b>🪟 Window Manager (BSPWM / sxhkd)</b></summary>
+<summary><b>🪟 Window Manager (dwm)</b></summary>
 
 | Keys | Action |
 | :--- | :--- |
 | `Super + T` | Terminal (Kitty) |
 | `Super + Space` | App launcher (Rofi ribbon) |
-| `Super + Q` / `Super + Shift + Q` | Close / kill window |
+| `Super + Q` / `Super + Shift + Q` | Close / force-kill window |
 | `Super + H/J/K/L` | Focus window (←↓↑→) |
 | `Super + D` | Toggle floating |
-| `Super + F` | Fullscreen / monocle |
-| `Super + Alt + H/J/K/L` | Resize window |
-| `Super + {1-9}` | Switch to workspace |
-| `Super + Shift + {1-9}` | Send window to workspace |
+| `Super + F` / `Super + Shift + F` | Monocle / fullscreen |
+| `Super + Alt + H/L` | Shrink / grow the main area |
+| `Super + {1-9}` | Switch to tag |
+| `Super + Shift + {1-9}` | Send window to tag |
 | `Super + V` | Clipboard menu (clipmenu) |
 | `Super + P` | Power menu |
 | `Alt + L` | Lock screen (slock) |
@@ -274,7 +276,8 @@ Leader key in Neovim is **`m`**. The complete maps live in [`sxhkd/sxhkdrc`](sxh
 
 ```text
 dotfiles/
-├── bspwm/  sxhkd/  polybar/  picom.conf   # Window manager, hotkeys, bar, compositor
+├── dwm/  dwmblocks/  picom.conf          # Window manager, bar, compositor
+├── bspwm/  sxhkd/  polybar/              # Fallback bspwm session
 ├── dunst/  rofi/  conky/  redshift/       # Notifications, launcher, widgets, night colour
 ├── kitty/  alacritty/                     # Terminals
 ├── zsh/  .aliases/  starship.toml         # Shell, aliases, prompt
@@ -307,6 +310,8 @@ community whose rices sparked half the ideas here. Huge thanks to all of them.
 <a href="https://github.com/kovidgoyal" title="kitty"><img src="https://github.com/kovidgoyal.png" width="56" alt="kitty"/></a>
 <a href="https://github.com/sxyazi" title="yazi"><img src="https://github.com/sxyazi.png" width="56" alt="yazi"/></a>
 <a href="https://github.com/gokcehan" title="lf"><img src="https://github.com/gokcehan.png" width="56" alt="lf"/></a>
+<a href="https://github.com/bakkeby" title="dwm-flexipatch"><img src="https://github.com/bakkeby.png" width="56" alt="dwm-flexipatch"/></a>
+<a href="https://github.com/UtkarshVerma" title="dwmblocks-async"><img src="https://github.com/UtkarshVerma.png" width="56" alt="dwmblocks-async"/></a>
 <a href="https://github.com/baskerville" title="bspwm / sxhkd"><img src="https://github.com/baskerville.png" width="56" alt="bspwm / sxhkd"/></a>
 <a href="https://github.com/polybar" title="Polybar"><img src="https://github.com/polybar.png" width="56" alt="Polybar"/></a>
 <a href="https://github.com/yshui" title="picom"><img src="https://github.com/yshui.png" width="56" alt="picom"/></a>

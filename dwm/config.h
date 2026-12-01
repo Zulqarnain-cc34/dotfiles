@@ -1,4 +1,7 @@
-/* See LICENSE file for copyright and license details. */
+/* Based on config.def.h from dwm-flexipatch by Stein Bakkeby
+ * (https://github.com/bakkeby/dwm-flexipatch), itself built on dwm from
+ * suckless.org. MIT licensed: see LICENSE in this folder for copyright and
+ * license details. */
 
 /* Helper macros for spawning commands */
 #define SHCMD(cmd) { .v = (const char*[]){ "/bin/sh", "-c", cmd, NULL } }

@@ -1,3 +1,7 @@
+// Adapted from config.h in dwmblocks-async by Utkarsh Verma
+// (https://github.com/UtkarshVerma/dwmblocks-async). GPL-2.0: see LICENSE in
+// this folder.
+
 #ifndef CONFIG_H
 #define CONFIG_H
 
