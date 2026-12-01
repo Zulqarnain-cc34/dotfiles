@@ -15,13 +15,13 @@ The detailed record lives in the git commit messages — see `git log` when you 
 
 ## [2026-11-29] — yazi and zsh plugins updated
 
-- yazi plugins updated after the first time they were added.
-- zsh plugins like zsh-autosuggestions and zsh-syntax-highlighting had to be updated.
-- nvim plugins updated using lazy.nvim using the lazy update.
+- **yazi** plugins updated after the first time they were added.
+- **zsh** plugins like **zsh-autosuggestions** and **zsh-syntax-highlighting** had to be updated.
+- **nvim** plugins updated using **lazy.nvim** using the lazy update.
 
 ## [2026-11-28] — README updation for bash_scripts
 
-- A section of folder structure was removed as it was redundant and i did not like the style of the section.
+- A section of folder structure in the **README** in **bash_scripts** was removed as it was redundant and i did not like the style of the section.
 
 ## [2026-11-27] — xset repeat-rate fix
 
