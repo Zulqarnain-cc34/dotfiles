@@ -12,7 +12,7 @@ MY_PATH="$(realpath "$0" | xargs dirname)"
 HIST_FILE="${XDG_CACHE_HOME:-$HOME/.cache}/rofi-spotlight/history.txt"
 
 OPENER=xdg-open
-TERM_EMU=urxtv
+TERM_EMU=${TERMINAL:-kitty}
 TEXT_EDITOR=$EDITOR
 FILE_MANAGER=xdg-open
 BLUETOOTH_SEND=blueman-sendto
