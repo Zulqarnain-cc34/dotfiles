@@ -53,6 +53,10 @@ Every key is in `config.h`, the usual dwm way, so dwm needs no **[sxhkd](../sxhk
 
 bspwm's preselection keys have no dwm equivalent, so they're gone here.
 
+### License
+
+`config.h` and `patches.h` are adapted from **dwm-flexipatch**, which carries dwm's MIT license; its copyright notice is kept in [`LICENSE`](LICENSE).
+
 ### Setup
 
 Requires `git`, `base-devel`, `libxft`, `libxinerama` and `libxcb` to build, and `xdotool` for the force-kill key. `setup.sh` builds it and links `dwm-session` and `dwm.desktop` into place (with sudo).

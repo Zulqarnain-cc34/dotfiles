@@ -1,4 +1,5 @@
-/* dwm-flexipatch switches. Anything not listed here is off. */
+/* dwm-flexipatch switches (https://github.com/bakkeby/dwm-flexipatch, MIT,
+ * see LICENSE). Anything not listed here is off. */
 
 /* Bar */
 #define BAR_DWMBLOCKS_PATCH 1
