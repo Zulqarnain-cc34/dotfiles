@@ -39,7 +39,6 @@ Every key is in `config.h`, the usual dwm way, so dwm needs no **[sxhkd](../sxhk
 | `super + {comma,period}` | Focus previous / next monitor |
 | `super + shift + {comma,period}` | Send window to previous / next monitor |
 | `super + drag` | Move (left button) / resize (right button) a window |
-
 | `super + space` | rofi-bangs launcher |
 | `super + t` / `super + y` / `super + o` / `super + w` | Terminal / ytfzf / htop / firefox |
 | `super + m` / `alt + n` | neomutt / newsboat |
