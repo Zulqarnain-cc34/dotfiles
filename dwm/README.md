@@ -4,6 +4,8 @@
   <a href="https://github.com/bakkeby/dwm-flexipatch"><img src="https://img.shields.io/badge/upstream-bakkeby%2Fdwm--flexipatch-1a1b26?style=flat-square&logo=github&logoColor=white" alt="upstream"></a>
   <a href="https://github.com/bakkeby/dwm-flexipatch/stargazers"><img src="https://img.shields.io/github/stars/bakkeby/dwm-flexipatch?style=flat-square&color=ffce63&labelColor=1a1b26" alt="stars"></a>
   <img src="https://img.shields.io/badge/license-MIT-7aa2f7?style=flat-square&labelColor=1a1b26" alt="license">
+  <br><br>
+  <img src="../assets/dwm_bar_demo.png" width="82%" alt="dwm bar">
 </div>
 
 > Powered by **[dwm](https://dwm.suckless.org)** by suckless.org, patched through **[dwm-flexipatch](https://github.com/bakkeby/dwm-flexipatch)** by Stein Bakkeby (bakkeby). ❤️
