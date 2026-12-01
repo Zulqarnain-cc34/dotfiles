@@ -19,6 +19,9 @@ case "$1" in
     *) echo "usage: $0 {up|down}" >&2; exit 1 ;;
 esac
 
+# Refresh dwm's brightness block now rather than at its next poll.
+pkill --signal RTMIN+2 -x dwmblocks
+
 bright=$(xbacklight -get | cut -d. -f1)
 
 dunstify -a "brightness" -u low -i display-brightness \

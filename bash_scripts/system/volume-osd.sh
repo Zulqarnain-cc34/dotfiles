@@ -22,6 +22,9 @@ case "$1" in
     *) echo "usage: $0 {up|down|mute}" >&2; exit 1 ;;
 esac
 
+# Refresh dwm's volume block now rather than at its next poll.
+pkill --signal RTMIN+1 -x dwmblocks
+
 vol=$(pactl get-sink-volume "$SINK" | awk '/Volume:/ { print $5 }' | tr -d '%')
 muted=$(pactl get-sink-mute "$SINK" | awk '{ print $2 }')
 
