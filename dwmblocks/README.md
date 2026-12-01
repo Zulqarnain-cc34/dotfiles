@@ -4,25 +4,58 @@
   <a href="https://github.com/UtkarshVerma/dwmblocks-async"><img src="https://img.shields.io/badge/upstream-UtkarshVerma%2Fdwmblocks--async-1a1b26?style=flat-square&logo=github&logoColor=white" alt="upstream"></a>
   <a href="https://github.com/UtkarshVerma/dwmblocks-async/stargazers"><img src="https://img.shields.io/github/stars/UtkarshVerma/dwmblocks-async?style=flat-square&color=ffce63&labelColor=1a1b26" alt="stars"></a>
   <img src="https://img.shields.io/badge/license-GPL--2.0-7aa2f7?style=flat-square&labelColor=1a1b26" alt="license">
+  <br><br>
+  <img src="../assets/dwm_bar_demo.png" width="82%" alt="dwm bar">
 </div>
 
 > Powered by **[dwmblocks-async](https://github.com/UtkarshVerma/dwmblocks-async)** by Utkarsh Verma. ❤️
 
-Each block in [`blocks/`](blocks) is a port of one **polybar** module, with the same icon, colour and wording, so the **[dwm](../dwm)** bar reads the same as the polybar one. [`config.h`](config.h) lists them in order: the blocks before `sb-split` go on the right of the bar, the ones after it on the left.
+Fills in the status part of the **[dwm](../dwm)** bar. Each block is a port of one **polybar** module, with the same icon, color and wording.
 
-| Block | Shows | Clicks |
-|-------|-------|--------|
-| `sb-uptime` | Time since boot | |
-| `sb-cpu` | CPU use | |
-| `sb-memory` | Memory in use | |
-| `sb-disk` | Space used on `/` | |
-| `sb-volume` | Volume, or Muted | Left: mute · Right: volume menu · Scroll: change |
-| `sb-brightness` | Screen brightness | Scroll: change |
-| `sb-power` | The red power button | Left: power menu |
-| `sb-netspeed up/down` | Wi-Fi upload / download speed | |
-| `sb-battery` | Battery level, or Full | |
+### The blocks
 
-The volume and brightness keys refresh their blocks straight away. [`build.sh`](build.sh) builds dwmblocks-async at a pinned commit with `config.h` copied in; `setup.sh` runs it, and `dwm/dwm-session` starts it with `blocks/` on its `PATH`.
+**Left of the clock**
+
+| Block | Shows | Updates |
+|-------|-------|---------|
+| `sb-netspeed up` / `down` | Wi-Fi upload / download speed | Every second |
+| `sb-battery` | Battery level, or Full | Every 5 s |
+
+**Right of the clock**
+
+| Block | Shows | Updates |
+|-------|-------|---------|
+| `sb-uptime` | Time since boot | Every minute |
+| `sb-cpu` | CPU use | Every 2 s |
+| `sb-memory` | Memory in use | Every 2 s |
+| `sb-disk` | Space used on `/` | Every 30 s |
+| `sb-volume` | Volume, or Muted | Every 5 s, and straight away on the volume keys |
+| `sb-brightness` | Screen brightness | Every 5 s, and straight away on the brightness keys |
+| `sb-power` | The red power button | — |
+
+### Clicking
+
+| Block | Left click | Right click | Scroll |
+|-------|------------|-------------|--------|
+| Volume | Mute | Volume menu | Change volume |
+| Brightness | — | — | Change brightness |
+| Power | Power menu | — | — |
+
+### Adding or changing a block
+
+1. Write a script in [`blocks/`](blocks) that prints one line. Start it with two spaces (the gap before the block), and color the icon with `^c#RRGGBB^…^d^`, keeping a space before `^d^` so wide icons aren't clipped.
+2. Add it to [`config.h`](config.h): `X("", "script-name", seconds, signal)`. Blocks above `sb-split` go on the right of the bar, blocks below it on the left. Give it a signal number to make it clickable; the script then gets the button in `$BLOCK_BUTTON`.
+3. Run `dwmblocks/build.sh`, then log out and back in.
+
+### Files
+
+| File | What it is |
+|------|------------|
+| [`config.h`](config.h) | Which blocks run, in what order, and how often |
+| [`blocks/`](blocks) | One script per block |
+| [`build.sh`](build.sh) | Builds dwmblocks-async at a pinned version |
+
+`setup.sh` runs `build.sh`, and `dwm/dwm-session` starts dwmblocks with `blocks/` on its `PATH`.
 
 ### License
 
