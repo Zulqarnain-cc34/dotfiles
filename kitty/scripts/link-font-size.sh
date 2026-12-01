@@ -4,17 +4,18 @@ set -euo pipefail
 
 KITTY_DIR="${XDG_CONFIG_HOME:-$HOME/.config}/kitty"
 
-detect_bspwm() {
-    if pgrep -x bspwm >/dev/null 2>&1; then
+# dwm replaces bspwm and should feel the same, so it gets bspwm's font size.
+detect_tiling_wm() {
+    if pgrep -x bspwm >/dev/null 2>&1 || pgrep -x dwm >/dev/null 2>&1; then
         return 0
     fi
     case ":${DESKTOP_SESSION:-}:${XDG_CURRENT_DESKTOP:-}:${XDG_SESSION_DESKTOP:-}:" in
-        *:bspwm:*|*:BSPWM:*) return 0 ;;
+        *:bspwm:*|*:BSPWM:*|*:dwm:*) return 0 ;;
     esac
     return 1
 }
 
-if detect_bspwm; then
+if detect_tiling_wm; then
     target="font_size-bspwm.conf"
 else
     target="font_size-default.conf"
