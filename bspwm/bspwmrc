@@ -65,7 +65,8 @@ run() { pgrep -x "$1" >/dev/null || "$@" & }
 
 command -v conky >/dev/null && run conky -q -c "$HOME/.config/conky/conky1/conkyrc1"
 run picom
-run sxhkd
+# bspwm's own bindings sit in a second file, so dwm can share sxhkdrc.
+run sxhkd "$HOME/.config/sxhkd/bspwm"
 run dunst
 command -v redshift >/dev/null && run redshift -c "$HOME/.config/redshift/redshift.conf"
 # clipmenud is a shell script, so its process shows up as "bash", not

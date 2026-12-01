@@ -1,6 +1,6 @@
 <div align="center">
   <h1>sxhkd</h1>
-  <p><em>Every global keybinding in the BSPWM session, in one place.</em></p>
+  <p><em>Global keybindings for the bspwm and dwm sessions.</em></p>
   <a href="https://github.com/baskerville/sxhkd"><img src="https://img.shields.io/badge/upstream-baskerville%2Fsxhkd-1a1b26?style=flat-square&logo=github&logoColor=white" alt="upstream"></a>
   <a href="https://github.com/baskerville/sxhkd/stargazers"><img src="https://img.shields.io/github/stars/baskerville/sxhkd?style=flat-square&color=ffce63&labelColor=1a1b26" alt="stars"></a>
   <img src="https://img.shields.io/badge/license-BSD--2--Clause-7aa2f7?style=flat-square&labelColor=1a1b26" alt="license">
@@ -8,13 +8,13 @@
 
 > Powered by **[sxhkd](https://github.com/baskerville/sxhkd)** by Bastien Dejean (baskerville). ❤️
 
-The Simple X hotkey daemon — a small program that listens for key combos and fires off commands. Here it owns every global keybinding in the BSPWM session, from window management to app launchers, so all the muscle memory lives in one place.
+The Simple X hotkey daemon — a small program that listens for key combos and fires off commands. [`sxhkdrc`](sxhkdrc) holds the launchers, media keys and screenshots both sessions share. bspwm's window-manager bindings live in [`bspwm`](bspwm), which only the bspwm session loads; under **[dwm](../dwm)** those keys are dwm's own.
 
-It's started from `bspwm/bspwmrc` (only if not already running, so a `bspc wm -r` reload never doubles it) and can be reloaded in place with `super + shift + x`, which sends it `SIGUSR1` so edits apply without restarting the session. Bindings cover the full set of `bspc` window-manager actions — focus, move, resize, preselect, and the nine workspaces — alongside launchers and screenshots. The default terminal is `$TERMINAL` (kitty) and the app launcher is the rofi "ribbon".
+It's started from `bspwm/bspwmrc` with both files (only if not already running, so a `bspc wm -r` reload never doubles it) and from `dwm/dwm-session` with just `sxhkdrc`, and can be reloaded in place with `super + shift + x`, which sends it `SIGUSR1` so edits apply without restarting the session. Bindings cover the full set of `bspc` window-manager actions — focus, move, resize, preselect, and the nine workspaces — alongside launchers and screenshots. The default terminal is `$TERMINAL` (kitty) and the app launcher is the rofi "ribbon".
 
 ### Keybindings
 
-The whole map, as bound in [`sxhkdrc`](sxhkdrc):
+The whole bspwm map; the rows from `super + space` down are the shared `sxhkdrc` ones:
 
 | Keys | Action |
 |------|--------|
@@ -47,4 +47,4 @@ The whole map, as bound in [`sxhkdrc`](sxhkdrc):
 
 ### Setup
 
-Requires `sxhkd` and `bspwm` (for `bspc`).
+Requires `sxhkd`, plus `bspwm` (for `bspc`) for the bspwm bindings.
