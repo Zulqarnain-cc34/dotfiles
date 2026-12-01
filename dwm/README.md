@@ -19,7 +19,7 @@ Window-manager keys are dwm's, in `config.h`. Launchers, media keys and everythi
 | Keys | Action |
 |------|--------|
 | `super + alt + q` / `super + alt + r` | Quit / restart dwm in place |
-| `super + q` / `super + shift + q` | Close focused window |
+| `super + q` / `super + shift + q` | Close / force-kill focused window |
 | `super + d` | Toggle floating/tiled |
 | `super + f` | Toggle monocle |
 | `super + shift + f` | Toggle real fullscreen |
@@ -42,4 +42,4 @@ bspwm's preselection keys have no dwm equivalent, so they're gone here.
 
 ### Setup
 
-Requires `git`, `base-devel`, `libxft`, `libxinerama` and `libxcb`. `setup.sh` builds it and links `dwm-session` and `dwm.desktop` into place (with sudo).
+Requires `git`, `base-devel`, `libxft`, `libxinerama` and `libxcb` to build, and `xdotool` for the force-kill key. `setup.sh` builds it and links `dwm-session` and `dwm.desktop` into place (with sudo).

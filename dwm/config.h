@@ -170,7 +170,7 @@ static const Key keys[] = {
 	{ MODKEY|Mod1Mask,              XK_q,          quit,                   {0} },
 	{ MODKEY|Mod1Mask,              XK_r,          quit,                   {1} },
 	{ MODKEY,                       XK_q,          killclient,             {0} },
-	{ MODKEY|ShiftMask,             XK_q,          killclient,             {0} },
+	{ MODKEY|ShiftMask,             XK_q,          spawn,                  SHCMD("xdotool getactivewindow windowkill") },
 	{ MODKEY,                       XK_d,          togglefloating,         {0} },
 	{ MODKEY,                       XK_f,          setlayout,              {.v = &layouts[2]} },
 	{ MODKEY|ShiftMask,             XK_f,          togglefullscreen,       {0} },
