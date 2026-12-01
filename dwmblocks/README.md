@@ -23,3 +23,7 @@ Each block in [`blocks/`](blocks) is a port of one **polybar** module, with the 
 | `sb-battery` | Battery level, or Full | |
 
 The volume and brightness keys refresh their blocks straight away. [`build.sh`](build.sh) builds dwmblocks-async at a pinned commit with `config.h` copied in; `setup.sh` runs it, and `dwm/dwm-session` starts it with `blocks/` on its `PATH`.
+
+### License
+
+`config.h` is adapted from **dwmblocks-async**'s own, which is GPL-2.0; its license is kept in [`LICENSE`](LICENSE). The block scripts are written for this repo.
