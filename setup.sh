@@ -271,11 +271,21 @@ link_file .xprofile           "$HOME/.xprofile"
 link_file .dir_colors         "$HOME/.dir_colors"
 link_file .wgetrc             "$HOME/.wgetrc"
 
-# .gitconfig is gitignored — link only if present (from bootstrap or manual copy)
-if [[ -f "$ROOT/.gitconfig" ]]; then
-    link_file .gitconfig "$HOME/.gitconfig"
-else
+# .gitconfig is gitignored, so it's copied rather than linked: a ~/.gitconfig
+# that points into the repo puts git's own config inside the working tree, and
+# tools that ship the tree elsewhere (cloud review) refuse to run. Only copied
+# when ~/.gitconfig doesn't exist yet, so edits made there are never overwritten.
+if [[ -e "$HOME/.gitconfig" && ! -L "$HOME/.gitconfig" ]]; then
+    [[ "$DRYRUN" -eq 1 || "$CHECK" -eq 1 ]] && echo "  ok: $HOME/.gitconfig"
+elif [[ ! -f "$ROOT/.gitconfig" ]]; then
     echo "  skip: .gitconfig (copy .gitconfig.example to .gitconfig if needed)"
+elif [[ "$CHECK" -eq 1 ]]; then
+    echo "  missing: $HOME/.gitconfig"
+elif [[ "$DRYRUN" -eq 1 ]]; then
+    echo "  would copy: .gitconfig -> $HOME/.gitconfig"
+else
+    cp --remove-destination "$ROOT/.gitconfig" "$HOME/.gitconfig"
+    echo "  copied: .gitconfig -> $HOME/.gitconfig"
 fi
 
 # zsh/.zshrc is included via link_dir zsh -> ~/.config/zsh (must be a real file in repo,
