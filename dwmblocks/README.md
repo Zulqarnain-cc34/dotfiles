@@ -20,6 +20,7 @@ Fills in the status part of the **[dwm](../dwm)** bar. Each block is a port of o
 |-------|-------|---------|
 | `sb-netspeed up` / `down` | Wi-Fi upload / download speed | Every second |
 | `sb-battery` | Battery level, or Full | Every 5 s |
+| `sb-mpd` | Song playing in mpd, hidden when stopped | Every second |
 
 **Right of the clock**
 
@@ -40,6 +41,7 @@ Fills in the status part of the **[dwm](../dwm)** bar. Each block is a port of o
 | Volume | Mute | Volume menu | Change volume |
 | Brightness | — | — | Change brightness |
 | Power | Power menu | — | — |
+| mpd | Play / pause | — | Previous / next song |
 
 ### Adding or changing a block
 

@@ -26,7 +26,7 @@ export IMAGE="nsxiv"
 export COLORTERM="truecolor"
 export OPENER="xdg-open"
 export PAGER="less"
-export WM="bspwm"
+export WM="dwm"
 
 export WGETRC="$HOME/.wgetrc"
 export MUSIC="$HOME/Videos/Audios/*"

@@ -20,7 +20,8 @@
 // X(icon, cmd, interval, signal). The scripts are in blocks/, which
 // dwm-session puts on PATH. Blocks before sb-split go on the right of the bar
 // and the ones after it on the left, like polybar's modules-right and -left.
-// Signals: volume-osd.sh and brightness-osd.sh send 1 and 2 after a change.
+// Signals: volume-osd.sh and brightness-osd.sh send 1 and 2 after a change;
+// 3 and 4 only make the power and mpd blocks clickable.
 #define BLOCKS(X)                     \
     X("", "sb-uptime", 60, 0)         \
     X("", "sb-cpu", 2, 0)             \
@@ -32,6 +33,7 @@
     X("", "sb-split", 0, 0)           \
     X("", "sb-netspeed up", 1, 0)     \
     X("", "sb-netspeed down", 1, 0)   \
-    X("", "sb-battery", 5, 0)
+    X("", "sb-battery", 5, 0)         \
+    X("", "sb-mpd", 1, 4)
 
 #endif  // CONFIG_H

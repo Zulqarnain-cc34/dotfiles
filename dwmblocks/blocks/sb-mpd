@@ -1,0 +1,20 @@
+#!/bin/sh
+# Song playing in mpd, like polybar's mpd module: play/pause icon, title and
+# time. Hidden while mpd is stopped or not running. Left click pauses or
+# plays, scrolling skips back or forward.
+
+case "$BLOCK_BUTTON" in
+    1) mpc -q toggle ;;
+    4) mpc -q prev ;;
+    5) mpc -q next ;;
+esac
+
+state=$(mpc status '%state%' 2>/dev/null) || exit 0
+case "$state" in
+    playing) icon="" ;;
+    paused) icon="" ;;
+    *) exit 0 ;;
+esac
+
+title=$(mpc current --format '[%title%]|[%file%]' | sed 's|.*/||' | cut -c1-25)
+printf '  ^c#61AFEF^%s ^d^  %s  %s\n' "$icon" "$title" "$(mpc status '%currenttime%/%totaltime%')"
