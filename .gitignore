@@ -93,6 +93,9 @@ mpv/scripts/total_playtime.list
 # csakura: compiled binary is built on setup (scripts/validate.sh keeps the repo binary-free)
 csakura/csakura
 csakura/csakura.src/csakura
+# dwm: built on setup from pinned dwm-flexipatch (dwm/build.sh)
+dwm/dwm
+dwmblocks/dwmblocks
 
 # GitHub CLI: hosts.yml holds live OAuth tokens in plaintext. It is never linked
 # into this repo (~/.config/gh is a real, untracked directory), but ignore it

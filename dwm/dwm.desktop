@@ -1,0 +1,6 @@
+[Desktop Entry]
+Name=dwm
+Comment=Dynamic window manager
+Exec=/usr/local/bin/dwm-session
+Type=XSession
+DesktopNames=dwm

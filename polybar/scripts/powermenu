@@ -11,7 +11,7 @@ MENU="$(rofi -sep "|" -dmenu -i -p 'System' \
 <<< " Lock| Logout|⏾ Suspend| Reboot| Shutdown")"
             case "$MENU" in
                 *Lock) slock ;;
-                *Logout) bspc quit;;
+                *Logout) if pgrep -x bspwm >/dev/null; then bspc quit; else pkill -x dwm; fi ;;
                 *Suspend) systemctl suspend;;
                 *Reboot) systemctl reboot ;;
                 *Shutdown) systemctl -i poweroff

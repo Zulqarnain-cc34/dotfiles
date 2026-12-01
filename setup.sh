@@ -233,6 +233,13 @@ link_dir nvim                 "$HOME/.config/nvim"
 link_dir zsh                  "$HOME/.config/zsh"
 link_dir conky                "$HOME/.config/conky"
 link_dir bspwm                "$HOME/.config/bspwm"
+# dwm and its status bar feeder are built from source at pinned commits, not committed.
+if [[ "$DRYRUN" -eq 0 && "$CHECK" -eq 0 && -x "$ROOT/dwm/build.sh" ]]; then
+    "$ROOT/dwm/build.sh" || echo "  skip: dwm build failed (needs git + base-devel: cc + make + libxft + libxinerama)"
+fi
+if [[ "$DRYRUN" -eq 0 && "$CHECK" -eq 0 && -x "$ROOT/dwmblocks/build.sh" ]]; then
+    "$ROOT/dwmblocks/build.sh" || echo "  skip: dwmblocks build failed (needs git + base-devel + libxcb)"
+fi
 link_dir sxhkd                "$HOME/.config/sxhkd"
 link_dir qutebrowser          "$HOME/.config/qutebrowser"
 link_dir zathura              "$HOME/.config/zathura"
@@ -295,6 +302,13 @@ echo "==> System files (root required)"
 link_file_sudo sddm/sddm.conf "/etc/sddm.conf"
 link_file_sudo systemd/40-monitor-hotplug.rules "/etc/udev/rules.d/40-monitor-hotplug.rules"
 link_file_sudo xorg/10-keyboard-repeat.conf "/etc/X11/xorg.conf.d/10-keyboard-repeat.conf"
+# Without a built dwm the login screen would offer a session that exits at once.
+if [[ -x "$ROOT/dwm/dwm" || "$DRYRUN" -eq 1 || "$CHECK" -eq 1 ]]; then
+    link_file_sudo dwm/dwm-session "/usr/local/bin/dwm-session"
+    link_file_sudo dwm/dwm.desktop "/usr/share/xsessions/dwm.desktop"
+else
+    echo "  skip: dwm session (dwm/dwm isn't built)"
+fi
 
 if [[ "$DRYRUN" -eq 1 ]]; then
     echo "==> Dry run complete — nothing was changed"

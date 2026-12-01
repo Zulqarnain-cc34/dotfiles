@@ -1,0 +1,4 @@
+#!/bin/sh
+# Memory in use, like polybar's memory module.
+awk '/^MemTotal:/ { t = $2 } /^MemAvailable:/ { a = $2 }
+     END { printf "  ^c#C678DD^ ^d^%.2f GiB/%.2f GiB\n", (t - a) / 1048576, t / 1048576 }' /proc/meminfo

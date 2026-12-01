@@ -1,0 +1,4 @@
+#!/bin/sh
+# polybar's red power button; a click opens the power menu.
+[ "$BLOCK_BUTTON" = 1 ] && setsid -f "$HOME/.config/polybar/scripts/powermenu" >/dev/null 2>&1
+printf '  ^b#E06C75^^c#282C34^  ^d^\n'

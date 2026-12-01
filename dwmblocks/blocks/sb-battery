@@ -1,0 +1,25 @@
+#!/bin/sh
+# Battery level, like polybar's battery module: a five-step icon, red when
+# nearly empty, and "Full" once it's charged.
+
+bat=/sys/class/power_supply/BAT0
+[ -r "$bat/capacity" ] || exit 0
+capacity=$(cat "$bat/capacity")
+status=$(cat "$bat/status")
+
+level=$((capacity * 5 / 101))
+case $level in
+    0) icon=""; color=E06C75 ;;
+    1) icon=""; color=B9C244 ;;
+    2) icon=""; color=B9C244 ;;
+    3) icon=""; color=B9C244 ;;
+    *) icon=""; color=00B19F ;;
+esac
+[ "$status" = Charging ] && color=00B19F
+
+if [ "$status" = Full ] || [ "$capacity" -ge 99 ]; then
+    label=Full
+else
+    label="$capacity%"
+fi
+printf '  ^c#%s^%s ^d^ %s\n' "$color" "$icon" "$label"
