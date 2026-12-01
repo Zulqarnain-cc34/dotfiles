@@ -6,7 +6,6 @@ export BROWSERCLI="w3m"
 export BROWSER="firefox"
 export TERMINAL="kitty"
 export EDITOR="nvim"
-export DOTFILES_BSPWM_PROFILE="${DOTFILES_BSPWM_PROFILE:-desktop}"
 # export TERM="alacritty"
 
 # export PATH="$PATH:/usr/local/opt/coreutils/libexec/gnubin"

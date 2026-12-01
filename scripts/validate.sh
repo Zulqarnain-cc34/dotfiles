@@ -184,13 +184,6 @@ if command -v sxhkd >/dev/null && [[ -f sxhkd/sxhkdrc ]]; then
     fi
 fi
 
-profile="${DOTFILES_BSPWM_PROFILE:-desktop}"
-if [[ -f "bspwm/profiles/$profile.sh" || -f "bspwm/profiles/default.sh" ]]; then
-    ok "bspwm profile ($profile or default)"
-else
-    warn "no bspwm profile for DOTFILES_BSPWM_PROFILE=$profile"
-fi
-
 if command -v gitleaks >/dev/null && [[ -f .gitleaks.toml ]]; then
   if $HISTORY_SCAN; then
     echo "==> Gitleaks full git history (slow)"
