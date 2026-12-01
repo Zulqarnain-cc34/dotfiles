@@ -174,7 +174,7 @@ if command -v sxhkd >/dev/null && [[ -f sxhkd/sxhkdrc ]]; then
     # hung this script (and every commit, via the pre-commit hook). -k 1 sends
     # SIGKILL a second later; 137 then means it was running fine, a config
     # error would have made it exit on its own.
-    timeout -k 1 0.5 sxhkd -c sxhkd/sxhkdrc >/dev/null 2>&1
+    timeout -k 1 0.5 sxhkd -c sxhkd/sxhkdrc sxhkd/bspwm >/dev/null 2>&1
     sx_rc=$?
     set -e
     if [[ "$sx_rc" -eq 124 || "$sx_rc" -eq 137 || "$sx_rc" -eq 0 ]]; then
