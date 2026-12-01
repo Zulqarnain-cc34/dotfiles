@@ -3,9 +3,9 @@
 Notable changes to this repo, one entry per day — a simpler, human variant of [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), no categories or semver.
 The detailed record lives in the git commit messages — see `git log` when you need that.
 
-## [2026-12-01] — dwm setup, CLAUDE.md trim
+## [2026-12-01] — dwm switch, CLAUDE.md trim
 
-- Started moving from **bspwm** to **dwm**, with its own login session, its own keys, and a bar that looks like the **polybar** one.
+- Switched from **bspwm** to **dwm**, with **dwmblocks** in place of **polybar** for the bar, all its keys in one file, and its own login session.
 - Switched the **Neovim** statusline to evil-lualine v2.
 - Trimmed **CLAUDE.md** down to the rules that matter.
 
