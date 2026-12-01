@@ -3,8 +3,8 @@
 # and patches.h copied in.
 #
 # The repo keeps no binaries (see scripts/validate.sh), so setup.sh runs this to
-# put the binary at dwm/dwm. It rebuilds when config.h or patches.h changed since
-# the last build; pass -f to force one.
+# put the binary at dwm/dwm. It rebuilds when config.h, patches.h or this script
+# (the pinned commit) changed since the last build; pass -f to force one.
 set -euo pipefail
 
 FLEXIPATCH_REPO=https://github.com/bakkeby/dwm-flexipatch
@@ -14,9 +14,11 @@ here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 bin="$here/dwm"
 src="${XDG_CACHE_HOME:-$HOME/.cache}/dwm-flexipatch"
 
-[[ "${1:-}" == "-f" ]] && rm -f "$bin"
+force=0
+[[ "${1:-}" == "-f" ]] && force=1
 
-if [[ -x "$bin" && "$bin" -nt "$here/config.h" && "$bin" -nt "$here/patches.h" ]]; then
+if [[ "$force" -eq 0 && -x "$bin" && "$bin" -nt "$here/config.h" && "$bin" -nt "$here/patches.h" \
+      && "$bin" -nt "${BASH_SOURCE[0]}" ]]; then
     echo "dwm: already built ($bin)"
     exit 0
 fi
@@ -40,5 +42,9 @@ cp "$here/config.h" "$here/patches.h" "$src/"
 echo "dwm: building from source..."
 # The swallow patch needs the xcb libraries, which config.mk leaves commented out.
 make -C "$src" XCBLIBS="-lX11-xcb -lxcb -lxcb-res" >/dev/null
-cp "$src/dwm" "$bin"
+# A running dwm session executes dwm/dwm, and writing over a running binary
+# fails with "Text file busy". A rename swaps it in safely, and the session
+# picks the new one up on its next restart.
+cp "$src/dwm" "$bin.new"
+mv -f "$bin.new" "$bin"
 echo "dwm: built -> $bin"
