@@ -35,12 +35,6 @@ These are standing rules for this dotfiles repo, set by the user across sessions
 - Bold every software/tool/module name (`**dunst**`, `**polybar**`, `**Neovim**`, `**README**`). Don't bold generic nouns ("setup script", "idle timeout" stay unbolded).
 - **Heading = the day's 1-2 biggest topics only**, short noun phrases, comma-separated — not every bullet, not chronological; smaller ones are fine left out since the bullets cover them. Keep phrases tight (shorter wins; drop filler like "overhaul"/"hardening"). Right: "fastfetch theme, newsboat audit" (from a 4-bullet day). Wrong: cramming in all 4, or padding with words that add nothing.
 
-## CLAUDE.md hygiene
-
-- Keep only actionable, prescriptive rules, not work history — that belongs in `git log`/`CHANGELOG.md`. Prune entries that drift into narrative.
-- Update rules as real working practices change; remove outdated guidance.
-- Never store identifying account names here (GitHub usernames, etc.) — describe the mechanism generically and point at the real config file (`zsh/.zshrc`) for the real names.
-
 ## Repository conventions
 
 - Never commit compiled binaries — `scripts/validate.sh` hard-fails the build if it finds one. Build tools from source during `setup.sh` (follow `csakura/build.sh`'s pattern).
@@ -48,13 +42,6 @@ These are standing rules for this dotfiles repo, set by the user across sessions
 - Gitignore anything that could plausibly hold secrets, even untracked/unlinked (e.g. `gh/hosts.yml`).
 - Prepend `bash_scripts/` onto `PATH` in `zsh/.zshenv` + `.profile`, never append — csakura's `-k` safety depends on this build winning over anything else named the same. Don't trust `echo $PATH` here (polluted inherited entries); verify with `env -i HOME="$HOME" TERM=xterm zsh -c '...'`.
 - Dotfiles should only contain dotfiles — never vendor large third-party theme/asset bundles (SDDM themes, GTK themes, wallpapers) into this repo, even forked ones. Those live in a separate local-only `local/` directory next to this repo. Only the small selector config that picks one (e.g. `sddm/sddm.conf`'s `Current=`) belongs here, same split already used for Kvantum in `.gitignore`.
-
-## Machine environment
-
-- Audio: PulseAudio, not PipeWire. No Bluetooth audio.
-- Daily desktop: bspwm/X11 only — no Wayland components in this repo.
-- TUI/ncurses tools fail outright with no `TERM` set — export `TERM=xterm-256color` before any tmux-based TUI test.
-- Never insert a raw ESC byte (`0x1b`) into **fastfetch**'s `config.jsonc` — go through Python (`json.load`/`json.dump(..., ensure_ascii=False)`) for ANSI colors.
 
 ## Code quality
 
@@ -81,9 +68,3 @@ These are standing rules for this dotfiles repo, set by the user across sessions
 - Close GUI test processes right after confirming. Check `pgrep` before killing by name/pattern, to protect the user's real session.
 - Test through the real invocation path, not an isolated/simulated one — a fix can look clean under a synthetic test but leak through the real trigger (a different parent process, different cleanup hooks).
 - Test burst-driven behavior with a realistic burst, not a single event.
-
-## When a fix doesn't work, or makes it worse
-
-- Revert cleanly to the last known-good state before trying again — never stack a second fix on an unproven first one.
-- Treat a user report of "this used to work" as a real regression signal, not "needs more debugging on the current approach."
-- Own mistakes plainly — state what broke and why, don't minimize or bury it.
