@@ -1,13 +1,17 @@
 /* dwm-flexipatch switches. Anything not listed here is off. */
 
 /* Bar */
-#define BAR_LTSYMBOL_PATCH 1
-#define BAR_STATUS_PATCH 1
-#define BAR_TAGS_PATCH 1
-#define BAR_WINTITLE_PATCH 1
-#define BAR_SYSTRAY_PATCH 1
-#define BAR_STATUSCMD_PATCH 1
 #define BAR_DWMBLOCKS_PATCH 1
+#define BAR_EXTRASTATUS_PATCH 1
+#define BAR_HEIGHT_PATCH 1
+#define BAR_LAUNCHER_PATCH 1
+#define BAR_LTSYMBOL_PATCH 1
+#define BAR_LTSYMBOL_SCHEME_PATCH 1
+#define BAR_STATUS_PATCH 1
+#define BAR_STATUS2D_PATCH 1
+#define BAR_STATUSCMD_PATCH 1
+#define BAR_SYSTRAY_PATCH 1
+#define BAR_TAGS_PATCH 1
 
 /* Windows and tags */
 #define ATTACHBOTTOM_PATCH 1
