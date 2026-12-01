@@ -126,6 +126,8 @@ static const Rule rules[] = {
 	RULE(.class = "Gimp", .tags = 1 << 7, .isfloating = 1)
 	RULE(.class = "Chromium", .tags = 1 << 1)
 	RULE(.class = "Screenkey", .unmanaged = 1)
+	/* conky is a desktop window; bspwm leaves those alone, dwm would tile it */
+	RULE(.class = "Conky", .unmanaged = 2)
 	RULE(.class = "kitty", .isterminal = 1)
 	RULE(.title = "Event Tester", .noswallow = 1)
 	RULE(.instance = "spterm", .tags = SPTAG(0), .isfloating = 1)
