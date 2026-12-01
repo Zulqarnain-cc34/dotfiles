@@ -45,8 +45,6 @@ The whole map, as bound in [`sxhkdrc`](sxhkdrc):
 | `Print` / `shift + Print` | Screenshot full / selection (maim) |
 | `super + shift + x` | Reload sxhkd |
 
-The **[dwm](../dwm)** session has its own file, [`dwmrc`](dwmrc): the same launchers, media keys and screenshots, without the `bspc` bindings, since dwm handles windows itself.
-
 ### Setup
 
 Requires `sxhkd` and `bspwm` (for `bspc`).

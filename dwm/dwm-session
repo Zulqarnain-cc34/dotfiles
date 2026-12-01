@@ -18,7 +18,6 @@ xset s noblank
 
 command -v conky >/dev/null && conky -q -c "$HOME/.config/conky/conky1/conkyrc1" &
 picom &
-sxhkd -c "$HOME/.config/sxhkd/dwmrc" &
 dunst &
 command -v redshift >/dev/null && redshift -c "$HOME/.config/redshift/redshift.conf" &
 clipmenud &

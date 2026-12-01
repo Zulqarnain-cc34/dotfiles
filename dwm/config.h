@@ -266,8 +266,34 @@ static const char *dmenucmd[] = {
 /* This defines the name of the executable that handles the bar (used for signalling purposes) */
 #define STATUSBAR "dwmblocks"
 
+#include <X11/XF86keysym.h>
+
+#define SCREENSHOT(flags) SHCMD("mkdir -p \"$HOME/Pictures/screenshots\" && maim " flags " -u \"$HOME/Pictures/screenshots/$(date +%Y%m%d-%H%M%S).png\"")
+
 static const Key keys[] = {
 	/* modifier                     key            function                argument */
+	/* apps, system and media keys */
+	{ MODKEY,                       XK_space,      spawn,                  SHCMD("$HOME/.config/rofi/launchers/rofi-bangs") },
+	{ MODKEY,                       XK_t,          spawn,                  SHCMD("$TERMINAL") },
+	{ MODKEY,                       XK_y,          spawn,                  SHCMD("$HOME/bin/bash_scripts/media/ytfzf -D") },
+	{ MODKEY,                       XK_o,          spawn,                  SHCMD("$TERMINAL -e htop") },
+	{ MODKEY,                       XK_w,          spawn,                  SHCMD("firefox") },
+	{ MODKEY,                       XK_m,          spawn,                  SHCMD("$TERMINAL -e neomutt") },
+	{ Mod1Mask,                     XK_n,          spawn,                  SHCMD("$TERMINAL -e newsboat") },
+	{ MODKEY,                       XK_v,          spawn,                  SHCMD("CM_LAUNCHER=rofi clipmenu") },
+	{ MODKEY,                       XK_p,          spawn,                  SHCMD("$HOME/.config/polybar/scripts/powermenu") },
+	{ Mod1Mask,                     XK_l,          spawn,                  SHCMD("slock") },
+	{ MODKEY|ShiftMask,             XK_n,          spawn,                  SHCMD("$HOME/bin/bash_scripts/system/dunst-dnd-toggle.sh") },
+	{ ShiftMask|Mod1Mask,           XK_t,          spawn,                  SHCMD("notifytorrents") },
+	{ 0,                            XK_Print,      spawn,                  SCREENSHOT("") },
+	{ ShiftMask,                    XK_Print,      spawn,                  SCREENSHOT("-s") },
+	{ 0,                            XF86XK_AudioRaiseVolume,  spawn,       SHCMD("$HOME/bin/bash_scripts/system/volume-osd.sh up") },
+	{ 0,                            XF86XK_AudioLowerVolume,  spawn,       SHCMD("$HOME/bin/bash_scripts/system/volume-osd.sh down") },
+	{ 0,                            XF86XK_AudioMute,         spawn,       SHCMD("$HOME/bin/bash_scripts/system/volume-osd.sh mute") },
+	{ 0,                            XF86XK_MonBrightnessUp,   spawn,       SHCMD("$HOME/bin/bash_scripts/system/brightness-osd.sh up") },
+	{ 0,                            XF86XK_MonBrightnessDown, spawn,       SHCMD("$HOME/bin/bash_scripts/system/brightness-osd.sh down") },
+
+	/* windows and tags */
 	{ MODKEY|Mod1Mask,              XK_q,          quit,                   {0} },
 	{ MODKEY|Mod1Mask,              XK_r,          quit,                   {1} },
 	{ MODKEY,                       XK_q,          killclient,             {0} },

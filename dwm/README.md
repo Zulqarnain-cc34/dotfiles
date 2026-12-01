@@ -14,7 +14,7 @@ Only two files here are config: [`patches.h`](patches.h) switches flexipatch's p
 
 ### Keybindings
 
-Window-manager keys are dwm's, in `config.h`. Launchers, media keys and screenshots come from **[sxhkd](../sxhkd)** with dwm's own file, `sxhkd/dwmrc`, separate from bspwm's `sxhkdrc`.
+Every key is in `config.h`, the usual dwm way, so dwm needs no **[sxhkd](../sxhkd)** (bspwm still uses it). Changing a key means rebuilding with `dwm/build.sh` and restarting dwm with `super + alt + r`.
 
 | Keys | Action |
 |------|--------|
@@ -37,6 +37,17 @@ Window-manager keys are dwm's, in `config.h`. Launchers, media keys and screensh
 | `super + {comma,period}` | Focus previous / next monitor |
 | `super + shift + {comma,period}` | Send window to previous / next monitor |
 | `super + drag` | Move (left button) / resize (right button) a window |
+
+| `super + space` | rofi-bangs launcher |
+| `super + t` / `super + y` / `super + o` / `super + w` | Terminal / ytfzf / htop / firefox |
+| `super + m` / `alt + n` | neomutt / newsboat |
+| `super + v` | clipmenu (rofi) |
+| `super + p` | Power menu |
+| `alt + l` | Lock screen (slock) |
+| `super + shift + n` | Toggle do-not-disturb |
+| `shift + alt + t` | Notify running torrents |
+| `Print` / `shift + Print` | Screenshot full / selection (maim) |
+| Volume and brightness keys | Change them, with an on-screen popup |
 
 bspwm's preselection keys have no dwm equivalent, so they're gone here.
 
