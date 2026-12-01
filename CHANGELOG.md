@@ -3,8 +3,9 @@
 Notable changes to this repo, one entry per day — a simpler, human variant of [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), no categories or semver.
 The detailed record lives in the git commit messages — see `git log` when you need that.
 
-## [2026-12-01] — CLAUDE.md trim
+## [2026-12-01] — dwm setup, CLAUDE.md trim
 
+- Started moving from **bspwm** to **dwm**, with its own login session and **sxhkd** keys shared by both.
 - Trimmed **CLAUDE.md** down to the rules that matter.
 
 ## [2026-11-30] — CLAUDE.md rules, transclr fix
