@@ -40,13 +40,14 @@ command, or something's actually running, it leaves you alone.
 ## Make it yours
 
 Everything lives at the bottom of [`zsh/.zshrc`](../zsh/.zshrc), and there are
-really only two dials:
+really only a few dials:
 
 | You want to… | Change this |
 |---|---|
 | Bloom sooner / later | `TMOUT=60` — seconds of idle before it appears |
 | Drift faster / slower | `-C 45` — seconds between each new tree while it's up |
 | Freeze on one tree | `-C 0` (or remove it) |
+| Stop animating sooner / later | `-S 300` — seconds before it holds still on its last frame |
 | Turn it off for now | `TMOUT=0` in the current shell |
 | Turn it off for good | comment out the block |
 | Always start weeping, windier, etc. | add flags, e.g. `_csakura_base=(csakura -k -C 45 -w 3)` |
@@ -69,12 +70,13 @@ ink — and the tree shapes are `yoshino` (upright), `bush` (full), and `shidare
 
 - **Each window does its own thing.** The tree only appears in the window you left
   idle; others are untouched.
-- **It's gentle on the machine.** It only draws while it's on screen (and nothing
-  at all while you're working), so it won't spin up the fan.
+- **It's gentle on the machine.** It only draws while it's on screen, and after
+  5 minutes it holds still on its last frame, so a tree left in a pane you've
+  forgotten about costs nothing.
 - **If it ever looks broken** (e.g. a bare error instead of a tree), it's almost
   always a terminal with no proper `TERM` set — real kitty/alacritty are fine.
 - **It's built from source on setup.** The binary isn't committed (the repo stays
   binary-free); `setup.sh` runs `csakura/build.sh` to compile the vendored source into
   `csakura/csakura`, which a `bash_scripts/` symlink puts first on your `PATH`. The
-  `-k`/`-C` behaviour only exists in this build, so if a plain `csakura` from the AUR
+  `-k`/`-C`/`-S` behaviour only exists in this build, so if a plain `csakura` from the AUR
   ever shadowed it, the any-key/mouse-close and drift would stop — keep this one ahead on `PATH`.

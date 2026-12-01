@@ -185,7 +185,9 @@ if command -v csakura >/dev/null 2>&1; then
     # quits) and -C (drift), and bash_scripts is first on PATH, so this is
     # always our build. Hard-wire both flags so -k can never be silently
     # dropped (any key or mouse movement must close it).
-    _csakura_base=(csakura -k -C 45)         # -k: any key/mouse move quits; -C 45: drift every 45s
+    # -S 300: after 5 minutes it freezes on its last frame, so trees left in
+    # panes nobody's looking at stop costing CPU (and terminal redraws).
+    _csakura_base=(csakura -k -C 45 -S 300)  # -k: any key/mouse move quits; -C 45: drift every 45s
     # Every bloom starts on the next palette, marching through all of them in
     # turn (persisted in a cache file so the cycle advances across terminals).
     _csakura_palettes=(sakura rose blush magenta peach coral sunset gold
