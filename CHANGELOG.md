@@ -5,7 +5,7 @@ The detailed record lives in the git commit messages — see `git log` when you 
 
 ## [2026-12-01] — dwm setup, CLAUDE.md trim
 
-- Started moving from **bspwm** to **dwm**, with its own login session, a bar that looks like the **polybar** one, and **sxhkd** keys shared by both.
+- Started moving from **bspwm** to **dwm**, with its own login session, its own **sxhkd** keys, and a bar that looks like the **polybar** one.
 - Switched the **Neovim** statusline to evil-lualine v2.
 - Trimmed **CLAUDE.md** down to the rules that matter.
 

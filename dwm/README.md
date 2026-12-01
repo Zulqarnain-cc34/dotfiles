@@ -14,7 +14,7 @@ Only two files here are config: [`patches.h`](patches.h) switches flexipatch's p
 
 ### Keybindings
 
-Window-manager keys are dwm's, in `config.h`. Launchers, media keys and everything else stay in **[sxhkd](../sxhkd)**'s shared `sxhkdrc`.
+Window-manager keys are dwm's, in `config.h`. Launchers, media keys and screenshots come from **[sxhkd](../sxhkd)** with dwm's own file, `sxhkd/dwmrc`, separate from bspwm's `sxhkdrc`.
 
 | Keys | Action |
 |------|--------|
