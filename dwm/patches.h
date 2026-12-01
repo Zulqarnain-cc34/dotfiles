@@ -16,6 +16,7 @@
 /* Windows and tags */
 #define ATTACHBOTTOM_PATCH 1
 #define FOCUSDIR_PATCH 1
+#define MONOCLESYMBOL_PATCH 1
 #define MOVERESIZE_PATCH 1
 #define PERTAG_PATCH 1
 #define RESTARTSIG_PATCH 1
