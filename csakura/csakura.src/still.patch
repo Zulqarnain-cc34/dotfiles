@@ -1,0 +1,71 @@
+diff --git a/csakura/csakura.src/src/csakura.c b/csakura/csakura.src/src/csakura.c
+index 99d8121..0f33b0f 100644
+--- a/csakura/csakura.src/src/csakura.c
++++ b/csakura/csakura.src/src/csakura.c
+@@ -125,6 +125,7 @@ static bool   opt_flat    = false;   /* keep the terminal background visible */
+ static bool   opt_detail  = false;   /* half-block pixel tree, see gen_tree_hd */
+ static bool   opt_anykey   = false;  /* -k: any key or mouse movement quits (idle-screensaver dismiss) */
+ static int    opt_cycle    = 0;      /* -C N: auto-advance palette every N seconds (0 = off) */
++static int    opt_still    = 0;      /* -S N: stop animating after N seconds (0 = never) */
+ /*
+  * Canopy shadow override. HAZE_PALETTE keeps the shade the palette ships,
+  * -1 leaves the shadow unpainted so a transparent terminal shows through it,
+@@ -1711,6 +1712,8 @@ static void usage(FILE *out)
+         "            use as an idle screensaver that dismisses on any input\n"
+         "  -C N      every N seconds, grow a fresh tree in the next\n"
+         "            form and the next palette (0 = off)\n"
++        "  -S N      after N seconds stop animating and hold the last\n"
++        "            frame, so a forgotten screensaver costs no CPU (0 = off)\n"
+         "  -H COLOR  canopy shadow colour, 0-255, or none to leave the\n"
+         "            shadow unpainted (default: the palette's own shade)\n"
+         "  -h        show this help\n"
+@@ -1741,7 +1744,7 @@ static void usage(FILE *out)
+ int main(int argc, char **argv)
+ {
+     int opt;
+-    while ((opt = getopt(argc, argv, "f:p:w:c:s:adH:kC:thv")) != -1) {
++    while ((opt = getopt(argc, argv, "f:p:w:c:s:adH:kC:S:thv")) != -1) {
+         switch (opt) {
+         case 'f':
+             opt_fps = atoi(optarg);
+@@ -1808,6 +1811,10 @@ int main(int argc, char **argv)
+             opt_cycle = atoi(optarg);
+             if (opt_cycle < 0) opt_cycle = 0;
+             break;
++        case 'S':
++            opt_still = atoi(optarg);
++            if (opt_still < 0) opt_still = 0;
++            break;
+         case 'v':
+             printf("csakura %s\n", VERSION);
+             return 0;
+@@ -1857,6 +1864,8 @@ int main(int argc, char **argv)
+     regrow(true);
+ 
+     time_t last_cycle = time(NULL);
++    time_t started = last_cycle;
++    bool still = false;
+ 
+     while (running) {
+         int ch = getch();
+@@ -1925,6 +1934,20 @@ int main(int argc, char **argv)
+             break;
+         }
+ 
++        /* -S N: once still, only redraw when a key or resize changed
++         * something. The half-second input timeout set below means no
++         * drawing and no busy loop, while a SIGTERM still gets noticed. */
++        if (still) {
++            if (ch != ERR)
++                draw();
++            continue;
++        }
++        if (opt_still > 0 && difftime(time(NULL), started) >= opt_still) {
++            still = true;
++            timeout(500);
++            continue;
++        }
++
+         /* -C N: every N seconds, advance to the next palette AND the next
+          * tree form (yoshino -> bush -> shidare -> ...), then regrow so both
+          * the colours and the silhouette cycle. */
