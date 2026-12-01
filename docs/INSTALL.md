@@ -46,6 +46,8 @@ Flags:
 
 Firefox is **not** symlinked by this script — see [`docs/firefox.md`](firefox.md) for why and how to apply its theme instead.
 
+`.gitconfig` is copied, not linked, and only when `~/.gitconfig` doesn't exist yet, so edits you make there are never overwritten (`--force` and `--backup` don't apply to it). Keeping git's own config outside the repo also lets tools that upload the working tree, like a cloud code review, run.
+
 ## 5. Enable hooks and validate
 
 ```bash
