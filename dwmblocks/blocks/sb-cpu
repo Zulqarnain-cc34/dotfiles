@@ -1,0 +1,13 @@
+#!/bin/sh
+# CPU use since the last run, like polybar's cpu module.
+
+state="${XDG_RUNTIME_DIR:-/tmp}/sb-cpu"
+read -r _ user nice system idle iowait irq softirq steal _ < /proc/stat
+total=$((user + nice + system + idle + iowait + irq + softirq + steal))
+busy=$((total - idle - iowait))
+read -r last_total last_busy 2>/dev/null < "$state" || { last_total=0; last_busy=0; }
+echo "$total $busy" > "$state"
+
+used=0
+[ $((total - last_total)) -gt 0 ] && used=$(( (busy - last_busy) * 100 / (total - last_total) ))
+printf '  ^c#E06C75^ ^d^CPU %s%%\n' "$used"

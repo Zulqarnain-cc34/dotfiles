@@ -233,9 +233,12 @@ link_dir nvim                 "$HOME/.config/nvim"
 link_dir zsh                  "$HOME/.config/zsh"
 link_dir conky                "$HOME/.config/conky"
 link_dir bspwm                "$HOME/.config/bspwm"
-# dwm is built from source (pinned dwm-flexipatch + dwm/config.h), not committed.
+# dwm and its status bar feeder are built from source at pinned commits, not committed.
 if [[ "$DRYRUN" -eq 0 && "$CHECK" -eq 0 && -x "$ROOT/dwm/build.sh" ]]; then
     "$ROOT/dwm/build.sh" || echo "  skip: dwm build failed (needs git + base-devel: cc + make + libxft + libxinerama)"
+fi
+if [[ "$DRYRUN" -eq 0 && "$CHECK" -eq 0 && -x "$ROOT/dwmblocks/build.sh" ]]; then
+    "$ROOT/dwmblocks/build.sh" || echo "  skip: dwmblocks build failed (needs git + base-devel + libxcb)"
 fi
 link_dir sxhkd                "$HOME/.config/sxhkd"
 link_dir qutebrowser          "$HOME/.config/qutebrowser"

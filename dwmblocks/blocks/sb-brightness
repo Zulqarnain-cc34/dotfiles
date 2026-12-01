@@ -1,0 +1,20 @@
+#!/bin/sh
+# Screen brightness, like polybar's backlight module. Scrolling changes it.
+
+osd="$HOME/bin/bash_scripts/system/brightness-osd.sh"
+case "$BLOCK_BUTTON" in
+    4) "$osd" up >/dev/null ;;
+    5) "$osd" down >/dev/null ;;
+esac
+
+bright=$(xbacklight -get 2>/dev/null | cut -d. -f1)
+[ -n "$bright" ] || exit 0
+level=$((bright * 5 / 101))
+case $level in
+    0) icon="" ;;
+    1) icon="" ;;
+    2) icon="" ;;
+    3) icon="" ;;
+    *) icon="" ;;
+esac
+printf '  ^c#E5C07B^%s ^d^%s%%\n' "$icon" "$bright"

@@ -1,0 +1,22 @@
+#!/bin/sh
+# Volume, like polybar's volume module. Left click mutes, right click opens
+# the volume menu, scrolling changes it.
+
+osd="$HOME/bin/bash_scripts/system/volume-osd.sh"
+case "$BLOCK_BUTTON" in
+    1) "$osd" mute >/dev/null ;;
+    3) setsid -f bash "$HOME/.config/rofi/bin/applet_volume" >/dev/null 2>&1 ;;
+    4) "$osd" up >/dev/null ;;
+    5) "$osd" down >/dev/null ;;
+esac
+
+vol=$(pactl get-sink-volume @DEFAULT_SINK@ 2>/dev/null | awk '/Volume:/ { print $5 }' | tr -d '%')
+[ -n "$vol" ] || exit 0
+if [ "$(pactl get-sink-mute @DEFAULT_SINK@ | awk '{ print $2 }')" = yes ]; then
+    printf '  ^c#E06C75^婢 ^d^Muted\n'
+    exit 0
+fi
+icon="墳"
+[ "$vol" -lt 60 ] && icon="奔"
+[ "$vol" -lt 30 ] && icon="奄"
+printf '  ^c#61AFEF^%s ^d^%s%%\n' "$icon" "$vol"

@@ -27,4 +27,8 @@ clipmenud &
 [ -x "$HOME/bin/bash_scripts/media/random-wallpaper.sh" ] && "$HOME/bin/bash_scripts/media/random-wallpaper.sh" &
 [ -x "$HOME/.config/fastfetch/scripts/pkgcount.sh" ] && "$HOME/.config/fastfetch/scripts/pkgcount.sh" >/dev/null 2>&1 &
 
+# The bar's status blocks; their scripts live next to dwmblocks in the repo.
+blocks="$(dirname "$here")/dwmblocks"
+[ -x "$blocks/dwmblocks" ] && PATH="$blocks/blocks:$PATH" "$blocks/dwmblocks" &
+
 exec "$here/dwm"

@@ -1,0 +1,26 @@
+#!/bin/sh
+# Wi-Fi upload or download speed, like polybar's networkspeedup/down.
+# Usage: sb-netspeed up|down. Prints nothing while Wi-Fi is down.
+
+case "$1" in
+    up) stat=tx_bytes; icon="🔺" ;;
+    *) stat=rx_bytes; icon="🔻" ;;
+esac
+
+for dev in /sys/class/net/*; do
+    [ -d "$dev/wireless" ] && break
+done
+[ -d "$dev/wireless" ] && [ "$(cat "$dev/operstate")" = up ] || exit 0
+
+bytes=$(cat "$dev/statistics/$stat")
+now=$(date +%s%N)
+state="${XDG_RUNTIME_DIR:-/tmp}/sb-netspeed-$stat"
+read -r last_bytes last_now 2>/dev/null < "$state" || last_bytes=""
+echo "$bytes $now" > "$state"
+[ -n "$last_bytes" ] || { printf '  %s%7s\n' "$icon" "0 KB/s"; exit 0; }
+
+awk -v b=$((bytes - last_bytes)) -v ns=$((now - last_now)) -v icon="$icon" 'BEGIN {
+    kb = (ns > 0) ? b / 1024 / (ns / 1e9) : 0
+    speed = (kb < 1024) ? sprintf("%d KB/s", kb) : sprintf("%.1f MB/s", kb / 1024)
+    printf "  %s%7s\n", icon, speed
+}'

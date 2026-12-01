@@ -1,0 +1,3 @@
+#!/bin/sh
+# Time since boot, like polybar's uptime module.
+printf '  ^c#00B19F^ ^d^%s\n' "$(uptime | awk -F, '{ sub(".*up ", "", $1); print $1 }')"

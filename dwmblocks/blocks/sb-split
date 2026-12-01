@@ -1,0 +1,4 @@
+#!/bin/sh
+# dwm splits the status here: blocks before this go on the right of the bar,
+# blocks after it on the left (statussep in dwm/config.h).
+echo ";"
