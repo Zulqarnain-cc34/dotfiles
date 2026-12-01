@@ -233,6 +233,10 @@ link_dir nvim                 "$HOME/.config/nvim"
 link_dir zsh                  "$HOME/.config/zsh"
 link_dir conky                "$HOME/.config/conky"
 link_dir bspwm                "$HOME/.config/bspwm"
+# dwm is built from source (pinned dwm-flexipatch + dwm/config.h), not committed.
+if [[ "$DRYRUN" -eq 0 && "$CHECK" -eq 0 && -x "$ROOT/dwm/build.sh" ]]; then
+    "$ROOT/dwm/build.sh" || echo "  skip: dwm build failed (needs git + base-devel: cc + make + libxft + libxinerama)"
+fi
 link_dir sxhkd                "$HOME/.config/sxhkd"
 link_dir qutebrowser          "$HOME/.config/qutebrowser"
 link_dir zathura              "$HOME/.config/zathura"
@@ -285,6 +289,8 @@ echo "==> System files (root required)"
 link_file_sudo sddm/sddm.conf "/etc/sddm.conf"
 link_file_sudo systemd/40-monitor-hotplug.rules "/etc/udev/rules.d/40-monitor-hotplug.rules"
 link_file_sudo xorg/10-keyboard-repeat.conf "/etc/X11/xorg.conf.d/10-keyboard-repeat.conf"
+link_file_sudo dwm/dwm-session "/usr/local/bin/dwm-session"
+link_file_sudo dwm/dwm.desktop "/usr/share/xsessions/dwm.desktop"
 
 if [[ "$DRYRUN" -eq 1 ]]; then
     echo "==> Dry run complete — nothing was changed"

@@ -1,0 +1,30 @@
+#!/bin/sh
+# dwm's login session (dwm.desktop runs this): starts the same daemons bspwmrc
+# does, then hands over to dwm. dwm's restart key re-execs dwm in place, so
+# this only ever runs once per login.
+
+[ -r "$HOME/.profile" ] && . "$HOME/.profile"
+: "${TERMINAL:=kitty}"
+
+# Installed as a symlink in /usr/local/bin, so resolve back to the repo for dwm.
+here="$(dirname "$(readlink -f "$0")")"
+
+[ -x "$HOME/.config/kitty/scripts/link-font-size.sh" ] && \
+    "$HOME/.config/kitty/scripts/link-font-size.sh"
+
+xset s off
+xset -dpms
+xset s noblank
+
+command -v conky >/dev/null && conky -q -c "$HOME/.config/conky/conky1/conkyrc1" &
+picom &
+sxhkd &
+dunst &
+command -v redshift >/dev/null && redshift -c "$HOME/.config/redshift/redshift.conf" &
+clipmenud &
+"$HOME/bin/bash_scripts/system/low_bat_notifier.sh" &
+
+[ -x "$HOME/bin/bash_scripts/media/random-wallpaper.sh" ] && "$HOME/bin/bash_scripts/media/random-wallpaper.sh" &
+[ -x "$HOME/.config/fastfetch/scripts/pkgcount.sh" ] && "$HOME/.config/fastfetch/scripts/pkgcount.sh" >/dev/null 2>&1 &
+
+exec "$here/dwm"
