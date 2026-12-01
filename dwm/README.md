@@ -8,9 +8,9 @@
 
 > Powered by **[dwm](https://dwm.suckless.org)** by suckless.org, patched through **[dwm-flexipatch](https://github.com/bakkeby/dwm-flexipatch)** by Stein Bakkeby (bakkeby). ❤️
 
-The replacement for **[bspwm](../bspwm)**, set up to feel the same: nine tags labelled `一 二 三 四 五 六 七 八 九`, 2px borders and gaps, the same window rules and the same keys where dwm has an equivalent. The bar is dwm's own, with the same One Dark colors **polybar** uses.
+The replacement for **[bspwm](../bspwm)**, set up to feel the same: nine tags labelled `一 二 三 四 五 六 七 八 九`, 2px borders and gaps, the same window rules and the same keys where dwm has an equivalent. The bar is dwm's own, built to look like the **polybar** one: the blue launcher button, the yellow layout box, tags colored by state, network speed and battery on the left, the clock in the middle, and uptime, CPU, memory, disk, volume, brightness and the red power button on the right. The status text comes from **[dwmblocks](../dwmblocks)**.
 
-Only two files here are config: [`patches.h`](patches.h) switches flexipatch's patches on (anything not listed is off), and [`config.h`](config.h) is flexipatch's template with every switched-off patch stripped out. [`build.sh`](build.sh) fetches flexipatch at a pinned commit, copies both in and builds `dwm/dwm`; `setup.sh` runs it, and it rebuilds whenever either file changes. [`dwm-session`](dwm-session) starts the same daemons as `bspwmrc` and then runs dwm, and [`dwm.desktop`](dwm.desktop) puts it on the SDDM login screen.
+Only two files here are config: [`patches.h`](patches.h) switches flexipatch's patches on (anything not listed is off), and [`config.h`](config.h) is flexipatch's template with every switched-off patch stripped out. [`build.sh`](build.sh) fetches flexipatch at a pinned commit, copies both in and builds `dwm/dwm`; `setup.sh` runs it, and it rebuilds whenever either file changes. Two small bar modules flexipatch doesn't have, polybar-style tags and the centred clock, are written into `config.h` itself. [`dwm-session`](dwm-session) starts the same daemons as `bspwmrc` plus dwmblocks and then runs dwm, and [`dwm.desktop`](dwm.desktop) puts it on the SDDM login screen.
 
 ### Keybindings
 
@@ -18,7 +18,7 @@ Window-manager keys are dwm's, in `config.h`. Launchers, media keys and everythi
 
 | Keys | Action |
 |------|--------|
-| `super + alt + q` / `super + alt + r` | Quit / restart dwm in place |
+| `super + alt + q` / `super + alt + r` | Quit / restart dwm in place (windows keep their tags) |
 | `super + q` / `super + shift + q` | Close / force-kill focused window |
 | `super + d` | Toggle floating/tiled |
 | `super + f` | Toggle monocle |
