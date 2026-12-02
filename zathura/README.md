@@ -11,7 +11,7 @@
 
 A minimal, keyboard-driven document viewer — the PDF reader for this setup, themed to sit quietly inside the dark desktop rather than look like a stray GTK app.
 
-Documents open fit to width in a two-page spread, scrolling is smooth and page-aware, and the GUI chrome is hidden so it's just you and the page. Selected text goes straight to the system clipboard.
+Documents open fit to width in a two-page spread, scrolling is page-aware, and the GUI chrome is hidden so it's just you and the page. Selected text goes straight to the system clipboard.
 
 ### Keybindings
 
