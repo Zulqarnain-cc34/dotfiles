@@ -8,7 +8,7 @@ set first-page-column 1:1
 
 set selection-clipboard clipboard
 
-# One page per row by default
+# Two pages side by side
 set pages-per-row 2
 
 #stop at page boundries
