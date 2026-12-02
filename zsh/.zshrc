@@ -117,8 +117,6 @@ fi
 # Autojump integration (matches bash behavior)
 [ -f /usr/share/autojump/autojump.zsh ] && source /usr/share/autojump/autojump.zsh
 
-[ -f $HOME/.config/zsh/.zshenv ] && source $HOME/.config/zsh/.zshenv
-
 conda-init() {
   __conda_setup="$("$HOME/anaconda3/bin/conda" 'shell.zsh' 'hook' 2> /dev/null)"
   if [ $? -eq 0 ]; then
