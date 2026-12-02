@@ -2,6 +2,8 @@
 
 THUMB_CMD="$HOME/bin/bash_scripts/files/pdf-thumbnail.sh"
 LIBRARY_ENTRY="My library"
+# Fallback for sessions started before LIBRARYDIR was added to the profile.
+: "${LIBRARYDIR:=$HOME/program_files/videos/Books/}"
 
 # PDFs get rofi's thumbnail:// icon directive (see rofi-thumbnails(5)) so
 # -preview-cmd renders their first page; cover photos are their own icon.
