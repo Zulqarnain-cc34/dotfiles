@@ -29,6 +29,7 @@ export CONFIG_BACKUP="$HOME/etc/linuxConfig/dotfiles_v2/"
 export IMAGES_DIR="$HOME/Pictures/Pictures/"
 export VIDEOS_DIR="$HOME/Videos/videos/"
 export BOOKDIR="$HOME/Documents/Books/"
+export LIBRARYDIR="$HOME/program_files/videos/Books/"
 export ALIASDIR="$HOME/.aliases/aliases"
 
 # XDG

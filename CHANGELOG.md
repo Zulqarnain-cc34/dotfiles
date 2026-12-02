@@ -3,6 +3,10 @@
 Notable changes to this repo, one entry per day — a simpler, human variant of [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), no categories or semver.
 The detailed record lives in the git commit messages — see `git log` when you need that.
 
+## [2026-12-02] — rofi-books library
+
+- Added the cover photos of my real-world book library to **rofi-books**.
+
 ## [2026-12-01] — dwm switch, CLAUDE.md trim
 
 - Switched from **bspwm** to **dwm**, with **dwmblocks** in place of **polybar** for the bar, all its keys in one file, and its own login session.

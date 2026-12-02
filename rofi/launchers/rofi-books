@@ -1,49 +1,45 @@
 #!/usr/bin/env bash
 
-#ls -d $BOOKDIR/* | fzf -m --delimiter / --with-nth -1 | xargs -P10 -n 1 -I {} okular "{}"
-
 THUMB_CMD="$HOME/bin/bash_scripts/files/pdf-thumbnail.sh"
+LIBRARY_ENTRY="My library"
+# Fallback for sessions started before LIBRARYDIR was added to the profile.
+: "${LIBRARYDIR:=$HOME/program_files/videos/Books/}"
 
-# Annotates each .pdf entry with rofi's thumbnail:// icon directive (see
-# rofi-thumbnails(5)) so -preview-cmd renders its first page. Everything
-# else passes through plain -- -show-icons still gives those its normal
-# icon-theme lookup.
+# PDFs get rofi's thumbnail:// icon directive (see rofi-thumbnails(5)) so
+# -preview-cmd renders their first page; cover photos are their own icon.
+# Everything else passes through plain -- -show-icons still gives those
+# their normal icon-theme lookup.
 list_entries() {
     local name
     while IFS= read -r name; do
-        case "$name" in
-            *.pdf | *.PDF) printf '%s\0icon\x1fthumbnail://%s/%s\n' "$name" "$PWD" "$name" ;;
+        case "${name,,}" in
+            *.pdf) printf '%s\0icon\x1fthumbnail://%s/%s\n' "$name" "$PWD" "$name" ;;
+            *.jpg | *.jpeg | *.png) printf '%s\0icon\x1f%s/%s\n' "$name" "$PWD" "$name" ;;
             *) printf '%s\n' "$name" ;;
         esac
     done < <(ls -A)
-}
-
-function rofi-options() {
-    list_entries | rofi -no-lazy-grab -kb-row-select "Tab" -kb-element-next "" -kb-row-tab "Control+space" \
-        -show-icons -preview-cmd "$THUMB_CMD \"{input}\" \"{output}\" \"{size}\"" -dmenu -i -p "Books"
-}
-
-function check_dir() {
-    if [[ $1 ]]; then
-        cd "$1" || exit
-        selection=$(rofi-options)
-        if [[ -d $selection ]]; then
-            check_dir "$selection"
-        elif [[ -f $selection ]]; then
-            nohup xdg-open "$selection" >/dev/null 2>&1
-        else
-            return >/dev/null 2>&1
-        fi
+    if [[ -d $LIBRARYDIR && $PWD -ef $BOOKDIR ]]; then
+        printf '%s\0icon\x1ffolder-pictures\n' "$LIBRARY_ENTRY"
     fi
 }
 
-cd "$BOOKDIR" || exit
-selection=$(rofi-options)
-i=$((i + 1))
-if [[ -d $selection ]]; then
-    check_dir "$selection"
-elif [[ -f $selection ]]; then
-    nohup xdg-open "$selection" >/dev/null 2>&1
-else
-    return >/dev/null 2>&1
-fi
+function rofi-options() {
+    local theme=""
+    [[ -n $LIBRARYDIR && $PWD/ == "${LIBRARYDIR%/}"/* ]] && theme="window { height: 85%; } element-icon { size: 128px; }"
+    list_entries | rofi -no-lazy-grab -kb-row-select "Tab" -kb-element-next "" -kb-row-tab "Control+space" \
+        -show-icons -theme-str "$theme" -preview-cmd "$THUMB_CMD \"{input}\" \"{output}\" \"{size}\"" -dmenu -i -p "Books"
+}
+
+function check_dir() {
+    cd "$1" || exit
+    selection=$(rofi-options)
+    if [[ $selection == "$LIBRARY_ENTRY" && ! -e $selection ]]; then
+        check_dir "$LIBRARYDIR"
+    elif [[ -d $selection ]]; then
+        check_dir "$selection"
+    elif [[ -f $selection ]]; then
+        nohup xdg-open "$selection" >/dev/null 2>&1
+    fi
+}
+
+check_dir "$BOOKDIR"
