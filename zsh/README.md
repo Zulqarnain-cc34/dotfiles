@@ -32,7 +32,7 @@ On top of the standard vi bindings:
 
 ### Where things live
 
-`ZDOTDIR` is set to `~/.config/zsh` (by [`.zprofile`](../.zprofile)), so Zsh loads its config from there:
+`ZDOTDIR` is set to `~/.config/zsh` (by [`~/.zshenv`](../.zshenv)), so Zsh loads its config from there:
 
 - [`.zshrc`](.zshrc) — interactive setup: keybindings, history, vi mode, plugins
 - [`.zshenv`](.zshenv) — environment variables and `PATH` (sourced for every shell, so it stays cheap; `vivid`'s `LS_COLORS` is cached rather than regenerated each start)

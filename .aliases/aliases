@@ -142,7 +142,6 @@ alias nb='newsboat'
 alias sc='source $HOME/.bashrc'
 alias sp='source $HOME/.bash_profile'
 alias zc='source $HOME/.config/zsh/.zshrc'
-alias zp='source $HOME/.zprofile'
 
 alias surfraw='surfraw -browser=$BROWSER'
 
