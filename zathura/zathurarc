@@ -1,6 +1,7 @@
 set statusbar-h-padding 0
 set statusbar-v-padding 0
-set page-padding 1 
+set page-v-padding 1
+set page-h-padding 1
 set recolor-lightcolor \#181818
 set adjust-open "width"
 set first-page-column 1:1
