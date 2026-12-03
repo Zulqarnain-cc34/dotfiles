@@ -26,12 +26,12 @@ Fills in the status part of the **[dwm](../dwm)** bar. Each block is a port of o
 
 | Block | Shows | Updates |
 |-------|-------|---------|
+| `sb-dnd` | Do not disturb: a blue bell, or a red moon while notifications are paused | Every 5 s, and straight away on the do-not-disturb key |
 | `sb-uptime` | Time since boot | Every minute |
 | `sb-cpu` | CPU use | Every 2 s |
 | `sb-temp` | CPU temperature, red from 85°C | Every 2 s |
 | `sb-memory` | Memory in use | Every 2 s |
 | `sb-disk` | Space used on `/` | Every 30 s |
-| `sb-dnd` | Do not disturb: a blue bell, or a red moon while notifications are paused | Every 5 s, and straight away on the do-not-disturb key |
 | `sb-volume` | Volume, or Muted | Every 5 s, and straight away on the volume keys |
 | `sb-brightness` | Screen brightness | Every 5 s, and straight away on the brightness keys |
 | `sb-power` | The red power button | — |
