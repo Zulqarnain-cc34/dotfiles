@@ -172,7 +172,7 @@ fi
 if command -v sxhkd >/dev/null && [[ -f sxhkd/sxhkdrc ]]; then
     set +e
     # About 1 run in 6, sxhkd ignores timeout's SIGTERM and never exits, which
-    # hung this script (and every commit, via the pre-commit hook). -k 1 sends
+    # hung this script. -k 1 sends
     # SIGKILL a second later; 137 then means it was running fine, a config
     # error would have made it exit on its own.
     timeout -k 1 0.5 sxhkd -c sxhkd/sxhkdrc >/dev/null 2>&1
