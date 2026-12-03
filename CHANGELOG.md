@@ -5,7 +5,7 @@ The detailed record lives in the git commit messages — see `git log` when you 
 
 ## [2026-12-03] — CPU temperature in the bar
 
-- Added the CPU temperature to the **dwm** bar and **polybar**, turning red when it runs hot.
+- Added the CPU temperature to the **dwm** bar and **polybar**, turning red when it runs hot, plus a do-not-disturb button on the **dwm** bar.
 
 ## [2026-12-02] — rofi-books library
 
