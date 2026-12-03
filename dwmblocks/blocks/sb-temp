@@ -1,0 +1,13 @@
+#!/bin/sh
+# CPU package temperature, like polybar's temperature module: red from 85°C.
+
+for zone in /sys/class/thermal/thermal_zone*; do
+    [ "$(cat "$zone/type")" = x86_pkg_temp ] || continue
+    temp=$(($(cat "$zone/temp") / 1000))
+    if [ "$temp" -ge 85 ]; then
+        printf '  ^c#E06C75^ %s°C^d^\n' "$temp"
+    else
+        printf '  ^c#FBC02D^ ^d^%s°C\n' "$temp"
+    fi
+    exit
+done
