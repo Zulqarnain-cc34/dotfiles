@@ -22,4 +22,4 @@ if [ "$status" = Full ] || [ "$capacity" -ge 99 ]; then
 else
     label="$capacity%"
 fi
-printf '  ^c#%s^%s ^d^ %s\n' "$color" "$icon" "$label"
+printf '  ^c#%s^%s ^f5^^d^ %s\n' "$color" "$icon" "$label"
