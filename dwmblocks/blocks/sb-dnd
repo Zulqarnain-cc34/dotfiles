@@ -6,7 +6,7 @@
 
 level=$(dunstctl get-pause-level 2>/dev/null) || exit 0
 if [ "$level" -gt 0 ]; then
-    printf '  ^c#E06C75^望 ^d^\n'
+    printf '  ^c#E06C75^󰖔 ^d^\n'
 else
-    printf '  ^c#61AFEF^ ^d^\n'
+    printf '  ^c#61AFEF^󰂚 ^d^\n'
 fi
