@@ -17,3 +17,4 @@ else
 fi
 
 dunstify -a "dunst" -u low --stack-tag dnd "Do not disturb: $state"
+pkill --signal RTMIN+14 -x dwmblocks
