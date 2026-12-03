@@ -1,12 +1,12 @@
 #!/bin/sh
-# Do-not-disturb state: a blue bell, or a red crossed-out one while
+# Do-not-disturb state: a blue ringing bell, or a red crossed-out one while
 # notifications are paused. A left click toggles it, like super+shift+n.
 
 [ "$BLOCK_BUTTON" = 1 ] && "$HOME/bin/bash_scripts/system/dunst-dnd-toggle.sh"
 
 level=$(dunstctl get-pause-level 2>/dev/null) || exit 0
 if [ "$level" -gt 0 ]; then
-    printf '  ^c#E06C75^ ^d^\n'
+    printf '  ^c#E06C75^ ^d^\n'
 else
-    printf '  ^c#61AFEF^ ^d^\n'
+    printf '  ^c#61AFEF^ ^d^\n'
 fi
