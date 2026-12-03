@@ -35,8 +35,8 @@ static const char *fonts[]               = {
 	"Noto Sans CJK JP:size=9",
 	"Noto Color Emoji:pixelsize=10",
 	/* Last, so it only draws what the fonts above lack: the newer Nerd Font
-	 * icons, which the do-not-disturb block uses to get a bigger bell. */
-	"Symbols Nerd Font:size=12",
+	 * icons the do-not-disturb block uses, sized to match the other icons. */
+	"Symbols Nerd Font:size=10",
 };
 static const char dmenufont[]            = "Iosevka Nerd Font:size=9.5";
 
