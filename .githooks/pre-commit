@@ -1,4 +1,11 @@
 #!/usr/bin/env bash
 set -euo pipefail
 cd "$(git rev-parse --show-toplevel)"
-./scripts/validate.sh
+
+# The full validate.sh runs in CI on every PR; the commit only needs the fast
+# secret scan, since a leaked secret can't be taken back once it's pushed.
+if ! command -v gitleaks >/dev/null; then
+    echo "pre-commit: gitleaks is not installed, so staged changes can't be scanned for secrets" >&2
+    exit 1
+fi
+gitleaks protect --staged --config .gitleaks.toml --redact
