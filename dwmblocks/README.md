@@ -28,6 +28,7 @@ Fills in the status part of the **[dwm](../dwm)** bar. Each block is a port of o
 |-------|-------|---------|
 | `sb-uptime` | Time since boot | Every minute |
 | `sb-cpu` | CPU use | Every 2 s |
+| `sb-temp` | CPU temperature, red from 85°C | Every 2 s |
 | `sb-memory` | Memory in use | Every 2 s |
 | `sb-disk` | Space used on `/` | Every 30 s |
 | `sb-volume` | Volume, or Muted | Every 5 s, and straight away on the volume keys |

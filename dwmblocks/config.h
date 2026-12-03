@@ -27,6 +27,7 @@
 #define BLOCKS(X)                     \
     X("", "sb-uptime", 60, 5)         \
     X("", "sb-cpu", 2, 6)             \
+    X("", "sb-temp", 2, 13)           \
     X("", "sb-memory", 2, 7)          \
     X("", "sb-disk", 30, 8)           \
     X("", "sb-volume", 5, 1)          \

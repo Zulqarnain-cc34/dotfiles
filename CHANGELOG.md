@@ -3,6 +3,10 @@
 Notable changes to this repo, one entry per day — a simpler, human variant of [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), no categories or semver.
 The detailed record lives in the git commit messages — see `git log` when you need that.
 
+## [2026-12-03] — CPU temperature in the bar
+
+- Added the CPU temperature to the **dwm** bar and **polybar**, turning red when it runs hot.
+
 ## [2026-12-02] — rofi-books library
 
 - Added the cover photos of my real-world book library to **rofi-books**.
