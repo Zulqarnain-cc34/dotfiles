@@ -1,9 +1,9 @@
 [global]
-    monitor = 1
+    monitor = 0
     #   mouse: follow mouse pointer
     #   keyboard: follow window with keyboard focus
     #   none: don't follow anything
-    follow = none
+    follow = keyboard
     # `geometry` was removed in dunst 1.7; split into width/height/origin/offset.
     # Old "500x5-30+50" = width 500, anchored top-right, 30x50 offset.
     width = 500

@@ -8,9 +8,7 @@
 
 > Powered by **[Dunst](https://dunst-project.org)** by Sascha Kruse & the dunst maintainers. ❤️
 
-> **Forking?** `monitor = 1` in `dunstrc` targets my second display — set it to `0` for a single-monitor setup.
-
-The lightweight notification daemon for this BSPWM/X11 setup — a small libnotify server that draws toasts in the top-right corner and stays out of the way. The whole thing lives in one file, [`dunstrc`](dunstrc), which `setup.sh` symlinks into `~/.config/dunst/`; there's no separate root-level copy.
+The lightweight notification daemon for this BSPWM/X11 setup — a small libnotify server that draws toasts in the top-right corner of the monitor you're working on and stays out of the way. The whole thing lives in one file, [`dunstrc`](dunstrc), which `setup.sh` symlinks into `~/.config/dunst/`; there's no separate root-level copy.
 
 Everything sits on a dark `#131313` background. The three urgency levels differ mainly in how long they linger and their frame color:
 
