@@ -176,14 +176,17 @@ draw_polybar_tags(Bar *bar, BarArg *a)
 
 #include <time.h>
 
-/* polybar's centred clock with its red icon. Any status update redraws the
- * bar, and the CPU block updates every two seconds, so it stays current. */
+/* polybar's centred clock with its red icon; a left click switches it to the
+ * full date and back. Any status update redraws the bar, and the CPU block
+ * updates every two seconds, so it stays current. */
+static int clock_show_date;
+
 static void
 polybar_clock_text(char *buf, size_t size)
 {
 	time_t now = time(NULL);
 	size_t n = snprintf(buf, size, "^c#E06C75^ ^d^");
-	strftime(buf + n, size - n, "%I:%M %p", localtime(&now));
+	strftime(buf + n, size - n, clock_show_date ? "%A, %d %B %Y" : "%I:%M %p", localtime(&now));
 }
 
 static int
@@ -202,6 +205,21 @@ draw_polybar_clock(Bar *bar, BarArg *a)
 
 	polybar_clock_text(buf, sizeof(buf));
 	return drawstatusbar(a, buf);
+}
+
+/* dwm has no click type for a custom module, and this bar shows no window
+ * title, so the clock borrows ClkWinTitle to get its own button binding. */
+static int
+click_polybar_clock(Bar *bar, Arg *arg, BarArg *a)
+{
+	return ClkWinTitle;
+}
+
+static void
+toggleclock(const Arg *arg)
+{
+	clock_show_date = !clock_show_date;
+	drawbars();
 }
 
 /* polybar's margin between the layout box and the tags. */
@@ -223,7 +241,7 @@ draw_polybar_gap(Bar *bar, BarArg *a)
  * then fills the space to its left (LEFT) or right (RIGHT_RIGHT). */
 static const BarRule barrules[] = {
 	/* monitor   bar    alignment               widthfunc             drawfunc              clickfunc            hoverfunc   name */
-	{ -1,        0,     BAR_ALIGN_CENTER,       width_polybar_clock,  draw_polybar_clock,   NULL,                NULL,       "clock" },
+	{ -1,        0,     BAR_ALIGN_CENTER,       width_polybar_clock,  draw_polybar_clock,   click_polybar_clock, NULL,       "clock" },
 	{ -1,        0,     BAR_ALIGN_LEFT,         width_launcher,       draw_launcher,        click_launcher,      NULL,       "launcher" },
 	{ -1,        0,     BAR_ALIGN_LEFT,         width_ltsymbol,       draw_ltsymbol,        click_ltsymbol,      NULL,       "layout" },
 	{ -1,        0,     BAR_ALIGN_LEFT,         width_polybar_gap,    draw_polybar_gap,     NULL,                NULL,       "gap" },
@@ -344,6 +362,7 @@ static const Key keys[] = {
 /* click can be ClkTagBar, ClkLtSymbol, ClkStatusText, ClkWinTitle, ClkClientWin, or ClkRootWin */
 static const Button buttons[] = {
 	/* click                event mask           button          function        argument */
+	{ ClkWinTitle,          0,                   Button1,        toggleclock,    {0} },
 	{ ClkLtSymbol,          0,                   Button1,        setlayout,      {0} },
 	{ ClkLtSymbol,          0,                   Button3,        setlayout,      {.v = &layouts[2]} },
 	{ ClkStatusText,        0,                   Button1,        sigstatusbar,   {.i = 1 } },
