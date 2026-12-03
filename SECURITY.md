@@ -6,6 +6,6 @@ Do not commit credentials, OAuth tokens, mail account configs, or browser cookie
 
 ## Prevention
 
-- Pre-commit: `git config core.hooksPath .githooks`
+- Pre-commit (gitleaks on staged changes): `git config core.hooksPath .githooks`
 - Local check: `./scripts/validate.sh`
 - CI: `.github/workflows/secrets.yml` (gitleaks + same validate script as local)
