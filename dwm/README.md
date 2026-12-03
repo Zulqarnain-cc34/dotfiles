@@ -76,7 +76,7 @@ The main X11 session here, set up to feel like the **[bspwm](../bspwm)** one it 
 
 - **Left** — launcher button, layout, tags (blue = current, purple = has windows), network speed and battery.
 - **Middle** — the clock.
-- **Right** — uptime, CPU, CPU temperature (red from 85°C), memory, disk, a do-not-disturb bell, volume, brightness and the power button. Click the bell to toggle do-not-disturb, and click or scroll on volume and brightness to change them.
+- **Right** — uptime, CPU, CPU temperature (red from 85°C), memory, disk, a do-not-disturb bell (a moon while it's on), volume, brightness and the power button. Click the bell to toggle do-not-disturb, and click or scroll on volume and brightness to change them.
 
 The status text comes from **[dwmblocks](../dwmblocks)**, one small script per block.
 
