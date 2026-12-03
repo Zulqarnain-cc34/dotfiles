@@ -87,9 +87,10 @@ if [[ -f polybar/config.ini ]]; then
         [[ -z "$exec_line" ]] && continue
         case "$exec_line" in
             *polybar/scripts/*|*\$HOME/.config/polybar/scripts/*|*~/.config/polybar/scripts/*)
-                script_path="${exec_line//\$HOME/$HOME}"
-                script_path="${script_path/#\~/$HOME}"
-                script_path="${script_path%% *}"
+                # Check the repo's copy, not the installed ~/.config one, so
+                # this also works where the dotfiles aren't installed (CI).
+                script_path="${exec_line%% *}"
+                script_path="polybar/scripts/${script_path##*polybar/scripts/}"
                 if [[ -f "$script_path" || -x "$script_path" ]]; then
                     ok "polybar module/$mod -> $(basename "$script_path")"
                 else
