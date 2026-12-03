@@ -99,7 +99,7 @@ static char *colors[][ColCount] = {
 /* polybar's blue launcher button */
 static const Launcher launchers[] = {
 	/* icon to display                          command */
-	{ "^b#61AFEF^^c#282C34^ \uf0c9 ^d^",        SHCMD("$HOME/.config/rofi/launchers/ribbon/launcher.sh") },
+	{ "^b#61AFEF^^c#282C34^ \uf0c9 ^c#61AFEF^^r0,0,6,100^^f6^^d^",        SHCMD("$HOME/.config/rofi/launchers/ribbon/launcher.sh") },
 };
 
 const char *spcmd1[] = {"kitty", "--name", "spterm", NULL };
