@@ -4,7 +4,7 @@
 
 level=$(dunstctl get-pause-level 2>/dev/null) || exit 0
 if [ "$level" -gt 0 ]; then
-    echo "%{F#E06C75}望%{F-}"
+    echo "%{F#E06C75}󰖔%{F-}"
 else
-    echo "%{F#61AFEF}%{F-}"
+    echo "%{F#61AFEF}󰂚%{F-}"
 fi

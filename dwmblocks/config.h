@@ -26,12 +26,12 @@
 // hands a block without one the clicks of its clickable neighbour, so a click
 // on the CPU would mute the volume. 10 is skipped, it would be a newline.
 #define BLOCKS(X)                     \
+    X("", "sb-dnd", 5, 14)            \
     X("", "sb-uptime", 60, 5)         \
     X("", "sb-cpu", 2, 6)             \
     X("", "sb-temp", 2, 13)           \
     X("", "sb-memory", 2, 7)          \
     X("", "sb-disk", 30, 8)           \
-    X("", "sb-dnd", 5, 14)            \
     X("", "sb-volume", 5, 1)          \
     X("", "sb-brightness", 5, 2)      \
     X("", "sb-power", 0, 3)           \
