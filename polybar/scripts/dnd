@@ -1,0 +1,10 @@
+#!/bin/sh
+# Do-not-disturb bell for polybar, the same icons as the dwm bar's: a blue
+# ringing bell, or a red crossed-out one while notifications are paused.
+
+level=$(dunstctl get-pause-level 2>/dev/null) || exit 0
+if [ "$level" -gt 0 ]; then
+    echo "%{F#E06C75}%{F-}"
+else
+    echo "%{F#61AFEF}%{F-}"
+fi
