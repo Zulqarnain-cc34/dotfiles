@@ -22,7 +22,6 @@ export HISTSIZE=50000
 export SAVEHIST=$HISTSIZE
 mkdir -p "$HOME/.logs/zsh"
 HISTFILE="$HOME/.logs/zsh/history"
-HISTDUP=erase
 
 export BROWSERCLI="w3m"
 
@@ -30,6 +29,8 @@ export BROWSERCLI="w3m"
 setopt appendhistory
 setopt sharehistory
 setopt EXTENDED_HISTORY
+setopt HIST_FCNTL_LOCK
+setopt HIST_IGNORE_ALL_DUPS
 
 # vi mode
 bindkey -v
