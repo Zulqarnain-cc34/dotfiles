@@ -63,3 +63,59 @@ sudo grub-mkconfig -o /boot/grub/grub.cfg
 ```
 
 Default boot stays on `linux`; LTS shows up under GRUB's "Advanced options" submenu.
+
+## 6. Udev rules
+
+Two custom rules under `/etc/udev/rules.d/`.
+
+### `40-monitor-hotplug.rules` — route hotplug to the user session
+
+Overrides the `autorandr` package's own rule, which starts a *system* `autorandr.service` with no `DISPLAY`/`XAUTHORITY` — it can never reach the X server. This version targets the user-session unit instead, so plugging in or removing an external monitor actually triggers autorandr.
+
+```sh
+sudo tee /etc/udev/rules.d/40-monitor-hotplug.rules >/dev/null <<'EOF'
+ACTION=="change", SUBSYSTEM=="drm", RUN+="/bin/sh -c 'user=$$(/usr/bin/loginctl show-session $$(/usr/bin/loginctl show-seat seat0 -p ActiveSession --value) -p Name --value) && exec /usr/bin/systemctl --user --machine=$$user@.host start autorandr.service'"
+EOF
+```
+
+### `90-backlight.rules` — let the `video` group adjust brightness
+
+So the brightness keys work without sudo.
+
+```sh
+sudo tee /etc/udev/rules.d/90-backlight.rules >/dev/null <<'EOF'
+SUBSYSTEM=="backlight", ACTION=="add", RUN+="/usr/bin/chgrp video $sys$devpath/brightness", RUN+="/usr/bin/chmod g+w $sys$devpath/brightness"
+EOF
+```
+
+Reload udev after either change:
+
+```sh
+sudo udevadm control --reload-rules
+```
+
+## 7. Enable the services this setup expects
+
+Not system *tweaks* exactly, but state a reinstall would lose.
+
+```sh
+# System-level
+sudo systemctl enable --now NetworkManager sddm bluetooth docker tailscaled
+
+# User-level (run as the login user, no sudo)
+systemctl --user enable --now mpd gcr-ssh-agent.socket
+```
+
+Trim the list to what you actually use — `tailscaled` and `docker` are only useful if you've installed them, and `mpd` only if you keep a music library.
+
+## 8. User group memberships
+
+Grants permission for common laptop things without sudo. Run once, then log out and back in.
+
+```sh
+sudo usermod -aG video,audio,docker "$USER"
+```
+
+- `video` — adjust backlight (paired with the udev rule above)
+- `audio` — direct ALSA/PulseAudio access for some apps
+- `docker` — run `docker` commands without sudo (skip if you'd rather keep docker sudo-gated)

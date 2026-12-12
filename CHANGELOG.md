@@ -5,7 +5,7 @@ The detailed record lives in the git commit messages — see `git log` when you 
 
 ## [2026-12-12] — system-setup doc
 
-- Documented the system-level tweaks this setup leans on (pipewire-pulse, systemd-oomd, zram, Haswell GPU workaround, LTS fallback kernel) in **docs/system-setup.md**.
+- Documented the system-level tweaks this setup leans on (audio server, OOM watchdog, zram, GPU workaround, fallback kernel, udev rules, essential services, group memberships) in **docs/system-setup.md**.
 
 ## [2026-12-03] — CPU temperature in the bar
 
