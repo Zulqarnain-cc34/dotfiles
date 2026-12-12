@@ -3,12 +3,9 @@
 Notable changes to this repo, one entry per day — a simpler, human variant of [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), no categories or semver.
 The detailed record lives in the git commit messages — see `git log` when you need that.
 
-## [2026-12-12] — system-setup doc, local assets step, dropped secrets doc
+## [2026-12-12] — reinstall coverage
 
-- Documented the system-level tweaks this setup leans on (audio server, OOM watchdog, zram, GPU workaround, fallback kernel, udev rules, essential services, group memberships, Xorg keyboard configs, SSD TRIM, pacman mirrorlist, GRUB theme) in **docs/system-setup.md**.
-- Added a step to **docs/INSTALL.md** for cloning the `local/` assets repo and running its `setup.sh`, which symlinks GTK/SDDM themes, wallpapers and `.configResources` into place.
-- Added a step to **docs/INSTALL.md** for the `chsh -s /bin/zsh` that makes zsh the login shell — the configs here are all for zsh but fresh Arch defaults to bash.
-- Dropped the redundant `docs/secrets.md` and its references in **validate.sh**, **SECURITY.md**, **README.md** and **INSTALL.md** — the gitleaks checks and `bootstrap-secrets.sh` are the actual protection, the doc only duplicated them.
+- A new **system-setup** doc for the non-dotfile parts, matching polish in **INSTALL.md**, and the **GTK** theme config now tracked as a dotfile.
 
 ## [2026-12-03] — CPU temperature in the bar
 
