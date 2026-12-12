@@ -174,3 +174,21 @@ sudo reflector --country Pakistan,India --latest 15 --protocol https --sort rate
 ```
 
 Swap the `--country` list for wherever you are. This is a one-shot — the mirrorlist stays pinned until the next time you run it. (A weekly `reflector.timer` exists if you want it automated, but pinning by hand works fine for a personal machine.)
+
+## 12. GRUB theme
+
+The current setup uses a custom GRUB theme that no package provides, so a reinstall boots into stock GRUB. The theme assets live in the `local/` sibling directory next to this repo (same split as the SDDM themes — see [`sddm/sddm.conf`](../sddm/sddm.conf)):
+
+```
+../local/grub/themes/Stylish-1080p/
+```
+
+Copy it into place, point GRUB at it, regenerate:
+
+```sh
+sudo cp -r ../local/grub/themes/Stylish-1080p /usr/share/grub/themes/Stylish
+sudo sed -i 's|^#*GRUB_THEME=.*|GRUB_THEME="/usr/share/grub/themes/Stylish/theme.txt"|' /etc/default/grub
+sudo grub-mkconfig -o /boot/grub/grub.cfg
+```
+
+If `/etc/default/grub` doesn't already have a `GRUB_THEME=` line, append the `GRUB_THEME="..."` line to it by hand, then run `grub-mkconfig`. Skip entirely for a plain-GRUB look.
