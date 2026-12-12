@@ -37,19 +37,6 @@ else
     SKIPPED+=("pacman-packages.txt" "yay-packages.txt" "total-package-list.txt")
 fi
 
-if command -v go >/dev/null; then
-    gobin="$(go env GOPATH 2>/dev/null)/bin"
-    if [[ -d "$gobin" ]]; then
-        ls "$gobin" | sort > "$dest/go-packages.txt"
-    else
-        echo "packages: $gobin doesn't exist, writing an empty go-packages.txt" >&2
-        : > "$dest/go-packages.txt"
-    fi
-else
-    echo "packages: go not found, skipping go-packages.txt" >&2
-    SKIPPED+=("go-packages.txt")
-fi
-
 if command -v npm >/dev/null && command -v python3 >/dev/null; then
     npm list -g --depth=0 --json 2>/dev/null \
         | python3 -c "import json,sys; d=json.load(sys.stdin); print('\n'.join(sorted(d.get('dependencies',{}).keys())))" \
