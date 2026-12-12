@@ -17,7 +17,7 @@
     <img src="https://img.shields.io/badge/full%20review-Nov%202026-c678dd?style=for-the-badge&labelColor=1a1b26" alt="Last full review">
   </p>
 
-  <img src="assets/desktop-4.png" alt="Desktop" width="92%" style="border-radius:12px;">
+  <img src="assets/demo.png" alt="Desktop" width="92%" style="border-radius:12px;">
 </div>
 
 ---
