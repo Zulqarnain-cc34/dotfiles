@@ -1,0 +1,18 @@
+# Keep only the last 3 cached versions of each package after every
+# pacman transaction. Without this, /var/cache/pacman/pkg/ grows unbounded
+# (every version of every package ever installed stays on disk).
+#
+# Requires pacman-contrib (for paccache). Symlinked by setup.sh into
+# /etc/pacman.d/hooks/.
+
+[Trigger]
+Operation = Upgrade
+Operation = Install
+Operation = Remove
+Type = Package
+Target = *
+
+[Action]
+Description = Keeping only the last 3 cached versions of each package...
+When = PostTransaction
+Exec = /usr/bin/paccache -rk3
