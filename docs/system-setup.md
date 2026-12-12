@@ -163,3 +163,14 @@ sudo systemctl enable --now fstrim.timer
 ```
 
 Runs `fstrim` on every mounted SSD once a week. Skip on an HDD-only machine.
+
+## 11. Pacman mirrorlist
+
+A fresh install ships with a worldwide-random mirrorlist, which is slow from most places. Pick geographically-close mirrors once with `reflector`:
+
+```sh
+sudo pacman -S reflector
+sudo reflector --country Pakistan,India --latest 15 --protocol https --sort rate --save /etc/pacman.d/mirrorlist
+```
+
+Swap the `--country` list for wherever you are. This is a one-shot — the mirrorlist stays pinned until the next time you run it. (A weekly `reflector.timer` exists if you want it automated, but pinning by hand works fine for a personal machine.)
