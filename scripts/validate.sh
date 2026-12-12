@@ -30,7 +30,7 @@ fail() { echo "  FAIL: $*"; errors=$((errors + 1)); }
 SECRET_PATH_RE='(client_secrets\.json|credentials\.json|\.mutt/accounts/|^\.w3m/cookie$|^\.w3m/history$|polybar/gmail/|^transmission-daemon/settings\.json$)'
 
 echo "==> Required repo scripts and docs"
-for f in scripts/bootstrap-secrets.sh scripts/validate.sh docs/secrets.md docs/INSTALL.md scripts/host/README.md redshift/redshift.conf .aliases/aliases .aliases/functions; do
+for f in scripts/bootstrap-secrets.sh scripts/validate.sh docs/INSTALL.md scripts/host/README.md redshift/redshift.conf .aliases/aliases .aliases/functions; do
     [[ -f "$f" ]] && ok "$f" || fail "missing $f"
 done
 
@@ -193,7 +193,7 @@ if command -v gitleaks >/dev/null && [[ -f .gitleaks.toml ]]; then
     timeout 600 gitleaks detect --config .gitleaks.toml --verbose 2>&1
     gl_exit=$?
     set -e
-    [[ "$gl_exit" -eq 0 ]] && ok "gitleaks history clean" || warn "gitleaks history findings or timeout — see docs/secrets.md"
+    [[ "$gl_exit" -eq 0 ]] && ok "gitleaks history clean" || warn "gitleaks history findings or timeout"
   else
     echo "==> Gitleaks (staged only — fast)"
     if git diff --cached --quiet 2>/dev/null; then
@@ -213,7 +213,7 @@ if command -v gitleaks >/dev/null && [[ -f .gitleaks.toml ]]; then
     timeout 300 gitleaks detect --source . --no-git --config .gitleaks.toml --verbose 2>&1
     gl_exit=$?
     set -e
-    [[ "$gl_exit" -eq 0 ]] && ok "working tree clean" || warn "working tree findings — see docs/secrets.md"
+    [[ "$gl_exit" -eq 0 ]] && ok "working tree clean" || warn "working tree findings"
   fi
 else
     warn "gitleaks or .gitleaks.toml missing"
