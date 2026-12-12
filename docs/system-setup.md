@@ -153,3 +153,13 @@ EOF
 ```
 
 Takes effect on next X server start (log out / log back in).
+
+## 10. Weekly SSD TRIM
+
+Keeps SSD write performance from degrading over time. Ships with `util-linux`, just needs enabling.
+
+```sh
+sudo systemctl enable --now fstrim.timer
+```
+
+Runs `fstrim` on every mounted SSD once a week. Skip on an HDD-only machine.
