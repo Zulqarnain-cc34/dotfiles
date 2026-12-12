@@ -47,7 +47,7 @@ Log out and back in for it to take effect.
 ./scripts/bootstrap-secrets.sh
 ```
 
-Copies gitignored `.example` templates into their real paths (`.gitconfig`, the rofi ribbon colour theme, `transmission-daemon/settings.json`) if they don't already exist. Run this *before* step 6 so the real files exist to be linked. Details: [`docs/secrets.md`](secrets.md).
+Copies gitignored `.example` templates into their real paths (`.gitconfig`, the rofi ribbon colour theme, `transmission-daemon/settings.json`) if they don't already exist. Run this *before* step 6 so the real files exist to be linked.
 
 ## 6. Symlink configs
 
