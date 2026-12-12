@@ -31,15 +31,25 @@ The `setup.sh` symlinks the asset directories into their standard locations (`~/
 
 Pick what you need from the newest snapshot under [`packages/`](../packages/) (`vN/`): `pacman-packages.txt` lists repo packages, `yay-packages.txt` the AUR ones. Install them with `pacman` and `yay`.
 
-## 4. Bootstrap secrets
+## 4. Change login shell to zsh
+
+Fresh Arch defaults to bash, but every shell config here is for zsh. Switch after step 3 has installed `zsh`:
+
+```bash
+chsh -s /bin/zsh
+```
+
+Log out and back in for it to take effect.
+
+## 5. Bootstrap secrets
 
 ```bash
 ./scripts/bootstrap-secrets.sh
 ```
 
-Copies gitignored `.example` templates into their real paths (`.gitconfig`, the rofi ribbon colour theme, `transmission-daemon/settings.json`) if they don't already exist. Run this *before* step 5 so the real files exist to be linked. Details: [`docs/secrets.md`](secrets.md).
+Copies gitignored `.example` templates into their real paths (`.gitconfig`, the rofi ribbon colour theme, `transmission-daemon/settings.json`) if they don't already exist. Run this *before* step 6 so the real files exist to be linked. Details: [`docs/secrets.md`](secrets.md).
 
-## 5. Symlink configs
+## 6. Symlink configs
 
 ```bash
 ./setup.sh --backup
@@ -59,7 +69,7 @@ Firefox is **not** symlinked by this script — see [`docs/firefox.md`](firefox.
 
 `.gitconfig` is copied, not linked, and only when `~/.gitconfig` doesn't exist yet, so edits you make there are never overwritten (`--force` and `--backup` don't apply to it). Keeping git's own config outside the repo also lets tools that upload the working tree, like a cloud code review, run.
 
-## 6. Enable hooks and validate
+## 7. Enable hooks and validate
 
 ```bash
 git config core.hooksPath .githooks
@@ -68,7 +78,7 @@ git config core.hooksPath .githooks
 
 `validate.sh` runs a fast sanity pass (secret-path check + staged gitleaks scan) by default. `--history` scans full git history (slow); `--full` scans the whole working tree (~60s).
 
-## 7. Neovim plugins
+## 8. Neovim plugins
 
 ```bash
 nvim +Lazy sync +qa
@@ -76,6 +86,6 @@ nvim +Lazy sync +qa
 
 Syncs the lazy.nvim plugin set on first run so the editor isn't doing it mid-session later.
 
-## 8. System-level tweaks
+## 9. System-level tweaks
 
 A few things live outside `$HOME` — audio server, memory watchdog, swap, kernel cmdline. See [`docs/system-setup.md`](system-setup.md).

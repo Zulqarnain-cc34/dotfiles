@@ -7,6 +7,7 @@ The detailed record lives in the git commit messages — see `git log` when you 
 
 - Documented the system-level tweaks this setup leans on (audio server, OOM watchdog, zram, GPU workaround, fallback kernel, udev rules, essential services, group memberships, Xorg keyboard configs, SSD TRIM, pacman mirrorlist, GRUB theme) in **docs/system-setup.md**.
 - Added a step to **docs/INSTALL.md** for cloning the `local/` assets repo and running its `setup.sh`, which symlinks GTK/SDDM themes, wallpapers and `.configResources` into place.
+- Added a step to **docs/INSTALL.md** for the `chsh -s /bin/zsh` that makes zsh the login shell — the configs here are all for zsh but fresh Arch defaults to bash.
 
 ## [2026-12-03] — CPU temperature in the bar
 
