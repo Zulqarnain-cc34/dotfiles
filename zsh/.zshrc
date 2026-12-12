@@ -39,6 +39,15 @@ export KEYTIMEOUT=1
 # Enable searching through history
 bindkey '^R' history-incremental-pattern-search-backward
 
+# atuin: SQLite-backed shell history with a fuzzy Ctrl-R picker. Rebinds ^R
+# over the plain history-search binding above; up-arrow stays plain zsh so
+# the muscle-memory shortcut to the previous command doesn't pull up a TUI.
+# SQLite's atomic writes sidestep the ext4 torn-write null bytes that kept
+# corrupting ~/.logs/zsh/history. No-op if atuin is not installed.
+if command -v atuin >/dev/null 2>&1; then
+    eval "$(atuin init zsh --disable-up-arrow)"
+fi
+
 # Edit line in vim buffer ctrl-v
 autoload edit-command-line; zle -N edit-command-line
 bindkey '^v' edit-command-line
