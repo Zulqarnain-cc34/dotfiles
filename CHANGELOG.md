@@ -6,6 +6,8 @@ The detailed record lives in the git commit messages — see `git log` when you 
 ## [2026-12-12] — reinstall coverage
 
 - A new **system-setup** doc for the non-dotfile parts, matching polish in **INSTALL.md**, and the **GTK** theme config now tracked as a dotfile.
+- I changed **CLAUDE.md** rules for making PRs.
+
 
 ## [2026-12-03] — CPU temperature in the bar
 
