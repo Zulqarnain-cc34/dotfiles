@@ -119,3 +119,37 @@ sudo usermod -aG video,audio,docker "$USER"
 - `video` — adjust backlight (paired with the udev rule above)
 - `audio` — direct ALSA/PulseAudio access for some apps
 - `docker` — run `docker` commands without sudo (skip if you'd rather keep docker sudo-gated)
+
+## 9. Xorg keyboard configs
+
+Two files under `/etc/X11/xorg.conf.d/` — a US layout with CapsLock remapped to Escape, and a persistent keyboard repeat rate that survives udev re-adds (the one `xset r rate` alone doesn't).
+
+```sh
+sudo tee /etc/X11/xorg.conf.d/00-keyboard.conf >/dev/null <<'EOF'
+Section "InputClass"
+    Identifier "system-keyboard"
+    MatchIsKeyboard "on"
+    Option "XkbLayout" "us"
+    Option "XkbModel" "pc105"
+    Option "XkbOptions" "caps:escape"
+EndSection
+EOF
+
+sudo tee /etc/X11/xorg.conf.d/10-keyboard-repeat.conf >/dev/null <<'EOF'
+# X resets a keyboard to its built-in 660/25 repeat rate every time the device
+# is re-added, and a udev "change" trigger (systemd's pacman hook runs one after
+# any package touches udev rules) re-adds every keyboard. Setting the rate here
+# makes X apply it on each re-add, instead of an `xset` that only covers the
+# devices present at login.
+#
+# Unlike `xset r rate`, the second value is the gap between repeats in ms, not
+# repeats per second: "300 20" here is `xset r rate 300 50`.
+Section "InputClass"
+    Identifier "keyboard-repeat-rate"
+    MatchIsKeyboard "on"
+    Option "AutoRepeat" "300 20"
+EndSection
+EOF
+```
+
+Takes effect on next X server start (log out / log back in).
