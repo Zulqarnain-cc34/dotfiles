@@ -64,3 +64,7 @@ nvim +Lazy sync +qa
 ```
 
 Syncs the lazy.nvim plugin set on first run so the editor isn't doing it mid-session later.
+
+## 7. System-level tweaks
+
+A few things live outside `$HOME` — audio server, memory watchdog, swap, kernel cmdline. See [`docs/system-setup.md`](system-setup.md).

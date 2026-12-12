@@ -3,6 +3,10 @@
 Notable changes to this repo, one entry per day — a simpler, human variant of [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), no categories or semver.
 The detailed record lives in the git commit messages — see `git log` when you need that.
 
+## [2026-12-12] — system-setup doc
+
+- Documented the system-level tweaks this setup leans on (pipewire-pulse, systemd-oomd, zram, Haswell GPU workaround, LTS fallback kernel) in **docs/system-setup.md**.
+
 ## [2026-12-03] — CPU temperature in the bar
 
 - Added the CPU temperature to the **dwm** bar and **polybar**, turning red when it runs hot, plus a do-not-disturb button on the **dwm** bar.
