@@ -192,3 +192,25 @@ sudo grub-mkconfig -o /boot/grub/grub.cfg
 ```
 
 If `/etc/default/grub` doesn't already have a `GRUB_THEME=` line, append the `GRUB_THEME="..."` line to it by hand, then run `grub-mkconfig`. Skip entirely for a plain-GRUB look.
+
+## 13. CPU frequency governor
+
+A fresh Arch install leaves every core on the `performance` governor, which pins the CPU near its top P-state regardless of load — fine on a desktop, wasteful on a laptop. `schedutil` is the kernel-side governor that most mainstream distros default to now: it ramps with the scheduler's utilization signal, so it still spikes to full speed under load but drops back to a low P-state when idle.
+
+Install `cpupower`, set `GOVERNOR` in its config file, enable the service:
+
+```sh
+sudo pacman -S cpupower
+sudo sed -i "s|^#*GOVERNOR=.*|GOVERNOR='schedutil'|" /etc/default/cpupower-service.conf
+sudo systemctl enable --now cpupower.service
+```
+
+Confirm:
+
+```sh
+cat /sys/devices/system/cpu/cpu*/cpufreq/scaling_governor   # should print schedutil per core
+```
+
+The Arch package's config file (`/etc/default/cpupower-service.conf`) ships with every line commented out and lists only the pre-schedutil governors by name — passing `schedutil` still works, since `cpupower` just hands the name to the kernel, and the kernel accepts anything in `scaling_available_governors`.
+
+On a desktop or when peak throughput matters more than battery, leave the default `performance`. Other options the kernel exposes: `ondemand`, `conservative`, `powersave`, `userspace`.
