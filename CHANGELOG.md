@@ -8,6 +8,8 @@ The detailed record lives in the git commit messages — see `git log` when you 
 - A new **system-setup** doc for the non-dotfile parts, matching polish in **INSTALL.md**, and the **GTK** theme config now tracked as a dotfile.
 - I changed **CLAUDE.md** rules for making PRs.
 - Hooked **atuin** into zsh for a SQLite-backed searchable history on Ctrl-R.
+- Switched the brightness module to **brightnessctl** so both the **polybar** and **dwm** bars keep working without the xorg metapackage.
+- Fresh **packages/v6** snapshot after a cleanup pass dropped ~500 MiB of unused tooling.
 
 
 ## [2026-12-03] — CPU temperature in the bar
