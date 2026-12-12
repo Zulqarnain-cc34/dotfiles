@@ -214,3 +214,21 @@ cat /sys/devices/system/cpu/cpu*/cpufreq/scaling_governor   # should print sched
 The Arch package's config file (`/etc/default/cpupower-service.conf`) ships with every line commented out and lists only the pre-schedutil governors by name — passing `schedutil` still works, since `cpupower` just hands the name to the kernel, and the kernel accepts anything in `scaling_available_governors`.
 
 On a desktop or when peak throughput matters more than battery, leave the default `performance`. Other options the kernel exposes: `ondemand`, `conservative`, `powersave`, `userspace`.
+
+## 14. Pacman cache auto-trim
+
+`/var/cache/pacman/pkg/` keeps every version of every package pacman ever downloaded, and grows unbounded without intervention — a year of upgrades is easily several GiB. `setup.sh` symlinks a `clean-cache.hook` into `/etc/pacman.d/hooks/` that runs `paccache -rk3` after every pacman transaction, keeping the three most recent versions of each package and deleting the rest.
+
+The hook needs `paccache` from `pacman-contrib`:
+
+```sh
+sudo pacman -S pacman-contrib
+```
+
+To reclaim the backlog (uninstalled packages still sitting in cache) one time, separate from the hook:
+
+```sh
+sudo paccache -ruk0   # removes cached versions of packages no longer installed
+```
+
+That flag combination keeps cache for currently-installed packages intact and only deletes cache entries for packages pacman no longer has record of.

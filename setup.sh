@@ -303,6 +303,7 @@ echo "==> System files (root required)"
 link_file_sudo sddm/sddm.conf "/etc/sddm.conf"
 link_file_sudo systemd/40-monitor-hotplug.rules "/etc/udev/rules.d/40-monitor-hotplug.rules"
 link_file_sudo xorg/10-keyboard-repeat.conf "/etc/X11/xorg.conf.d/10-keyboard-repeat.conf"
+link_file_sudo pacman/clean-cache.hook "/etc/pacman.d/hooks/clean-cache.hook"
 # Without a built dwm the login screen would offer a session that exits at once.
 if [[ -x "$ROOT/dwm/dwm" || "$DRYRUN" -eq 1 || "$CHECK" -eq 1 ]]; then
     link_file_sudo dwm/dwm-session "/usr/local/bin/dwm-session"
