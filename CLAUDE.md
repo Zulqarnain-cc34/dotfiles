@@ -52,7 +52,7 @@ no write access and no reason to follow any of this.
 
 ## Changelog
 
-- **A substantial change adds its changelog line in the same PR**, under that day's heading (creating it if needed), never as a later separate PR. **A changelog-only PR is always a mistake** — #122 and #128 were both one, each spending a branch, a description, a round of checks and an approval on a single line. The same goes for a README tweak: it belongs to the PR that made it necessary.
+- **A substantial change adds its changelog line in the same PR**, under that day's heading (creating it if needed), never as a later separate PR. **A changelog-only PR is always a mistake** — it spends a branch, a description, a round of checks and an approval on a single line. The same goes for a README tweak: it belongs to the PR that made it necessary.
 - `CHANGELOG.md`: one dated heading per day, not per commit/PR/branch. A few short, high-level bullets, no `Added/Fixed/Removed` subsections, no file paths, no "verified via X" detail — that belongs in commit messages.
 - **Never use a relative-time heading** like "Today's session, in short" — write a real, specific heading from the start.
 - **Genuinely** small fixes don't get their own bullet (a restored dropped alias, a one-line tweak) — only substantial things earn one. If a whole day has nothing but one small fix, skip the day entirely rather than giving it its own heading.
@@ -81,7 +81,6 @@ no write access and no reason to follow any of this.
 ## Workflow
 
 - Read the relevant file(s) before proposing or making a change — don't work from memory or assumption.
-- Plan a complex or architectural change before touching anything — think it through, don't start editing mid-thought.
 - Verify every change — run `scripts/validate.sh` (and shellcheck on any touched script) before considering it done.
 - Stop and ask when a requirement is genuinely unclear, rather than guessing and building the wrong thing.
 
