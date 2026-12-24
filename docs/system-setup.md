@@ -142,12 +142,12 @@ sudo tee /etc/X11/xorg.conf.d/10-keyboard-repeat.conf >/dev/null <<'EOF'
 # makes X apply it on each re-add, instead of an `xset` that only covers the
 # devices present at login.
 #
-# Unlike `xset r rate`, the second value is the gap between repeats in ms, not
-# repeats per second: "300 20" here is `xset r rate 300 50`.
+# The second value is repeats per second since xorg-server 26.1, same as
+# `xset r rate 300 50`. Up to 21.1 it was the gap in ms, so 50/s was "300 20".
 Section "InputClass"
     Identifier "keyboard-repeat-rate"
     MatchIsKeyboard "on"
-    Option "AutoRepeat" "300 20"
+    Option "AutoRepeat" "300 50"
 EndSection
 EOF
 ```
